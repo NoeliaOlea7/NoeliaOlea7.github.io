@@ -54,7 +54,6 @@
       text-align: left;
     }
 
-    /* FOTO CIRCULAR SIN BORDE DE COLOR */
     .avatar-wrapper {
       width: 96px;
       height: 96px;
@@ -73,7 +72,6 @@
       display: block;
     }
 
-    /* NOMBRE EN AZUL PETRÓLEO Y PUESTO EN AZUL GRISÁCEO */
     .sidebar h1 {
       font-family: 'Fraunces', serif;
       font-size: 1.45rem;
@@ -91,7 +89,6 @@
       margin-bottom: 1rem;
     }
 
-    /* UBICACIÓN Y TITULACIÓN */
     .education-box {
       font-size: 0.81rem;
       color: var(--charcoal);
@@ -105,7 +102,6 @@
       margin-bottom: 0.2rem;
     }
 
-    /* SEPARADORES EN AZUL GRISÁCEO */
     .divider {
       border: none;
       border-top: 1px solid rgba(127, 166, 174, 0.45);
@@ -113,7 +109,6 @@
       margin: 1.1rem 0;
     }
 
-    /* ESTADO DE COMISIONES */
     .commission-status {
       display: inline-flex;
       align-items: center;
@@ -151,7 +146,6 @@
       background-color: var(--charcoal);
     }
 
-    /* CURRÍCULUM Y EMAIL */
     .contact-links {
       display: flex;
       flex-direction: column;
@@ -192,48 +186,83 @@
       border-bottom-color: var(--petrol);
     }
 
-    /* COLUMNA DERECHA: GALERÍA DE OBRAS */
+    /* COLUMNA DERECHA PRINCIPAL */
     .main-content {
       margin-left: 220px;
-      padding: 3rem 3rem 5rem;
-      max-width: 1120px;
+      padding: 2.5rem 3rem 5rem;
+      max-width: 1160px;
     }
 
-    .content-header {
+    /* CABECERA SUPERIOR DERECHA (NOMBRE + PUESTO + LÍNEA) */
+    .top-hero-header {
+      padding-bottom: 1.25rem;
       margin-bottom: 2rem;
-      padding: 0.9rem 1.2rem;
-      background-color: rgba(127, 166, 174, 0.16);
-      border-left: 4px solid var(--petrol);
-      border-bottom: 1px solid rgba(127, 166, 174, 0.45);
-      border-radius: 0 8px 8px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      border-bottom: 2px solid var(--petrol);
     }
 
-    .content-header h2 {
+    .top-hero-header h2 {
       font-family: 'Fraunces', serif;
-      font-size: 1.4rem;
+      font-size: 2.3rem;
       font-weight: 600;
+      line-height: 1.1;
       color: var(--petrol);
+      margin-bottom: 0.25rem;
     }
 
-    .content-header span {
-      font-size: 0.88rem;
+    .top-hero-header .hero-role {
+      font-size: 1.1rem;
       font-weight: 500;
       color: var(--charcoal-muted);
     }
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
+    /* IMAGEN GRANDE PRINCIPAL */
+    .big-showcase {
+      background-color: var(--card-bg);
+      border: 1px solid rgba(127, 166, 174, 0.45);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 2rem;
     }
 
-    .card.featured {
-      grid-column: 1 / -1;
+    .big-media-wrapper {
+      width: 100%;
+      background-color: var(--sand);
+      overflow: hidden;
+    }
+
+    .big-media-wrapper img,
+    .big-media-wrapper video {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .big-showcase-info {
+      padding: 1.15rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .big-showcase-info h3 {
+      font-size: 1.1rem;
+      color: var(--petrol);
+      margin-bottom: 0.15rem;
+    }
+
+    .big-showcase-info p {
+      font-size: 0.9rem;
+      color: var(--charcoal-muted);
+    }
+
+    /* FILA DE 3 COLUMNAS DEBAJO DE LA IMAGEN GRANDE */
+    .three-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
     }
 
     .card {
@@ -249,9 +278,9 @@
       box-shadow: 0 12px 26px rgba(31, 85, 112, 0.1);
     }
 
-    /* MARCOS EN BEIGE ARENA (#F2DFBF) */
     .media-wrapper {
       width: 100%;
+      height: 210px;
       background-color: var(--sand);
       display: flex;
       align-items: center;
@@ -262,58 +291,56 @@
     .media-wrapper img,
     .media-wrapper video {
       width: 100%;
-      height: auto;
-      max-height: 520px;
+      height: 100%;
       object-fit: cover;
       display: block;
     }
 
     .sketch-frame {
-      padding: 1.5rem;
+      padding: 0.9rem;
       background-color: var(--sand);
     }
 
     .sketch-frame img {
       border-radius: 4px;
-      box-shadow: 0 6px 18px rgba(58, 63, 60, 0.12);
       object-fit: contain;
     }
 
     .card-info {
-      padding: 1.4rem;
+      padding: 1.1rem 1.2rem;
     }
 
     .tag {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       font-weight: 600;
       color: var(--petrol);
       background-color: rgba(127, 166, 174, 0.22);
-      padding: 0.2rem 0.6rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 4px;
-      margin-bottom: 0.55rem;
-    }
-
-    .card.featured .tag {
-      background-color: var(--sand);
-      color: var(--petrol);
-      border: 1px solid rgba(127, 166, 174, 0.45);
+      margin-bottom: 0.45rem;
     }
 
     .card-info h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.35rem;
+      font-size: 1.02rem;
+      margin-bottom: 0.25rem;
       color: var(--petrol);
     }
 
     .card-info p {
       color: var(--charcoal-muted);
-      font-size: 0.93rem;
+      font-size: 0.86rem;
     }
 
-    /* ADAPTACIÓN A MÓVIL Y PANTALLAS PEQUEÑAS */
+    /* ADAPTACIÓN A TABLET Y MÓVIL */
+    @media (max-width: 1000px) {
+      .three-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 850px) {
       .sidebar {
         position: static;
@@ -329,8 +356,9 @@
         padding: 2rem 1.5rem 4rem;
       }
 
-      .gallery {
-        grid-template-columns: 1fr;
+      .big-media-wrapper img,
+      .big-media-wrapper video {
+        height: 260px;
       }
     }
   </style>
@@ -368,28 +396,35 @@
 
   </aside>
 
-  <!-- COLUMNA DERECHA (GALERÍA DE TRABAJOS) -->
+  <!-- COLUMNA DERECHA PRINCIPAL -->
   <main class="main-content">
-    <div class="content-header">
-      <h2>Obras Seleccionadas</h2>
-      <span>3D · Animación · Ilustración 2D</span>
-    </div>
 
-    <div class="gallery">
+    <!-- CABECERA SUPERIOR DERECHA CON NOMBRE, PUESTO Y LÍNEA -->
+    <header class="top-hero-header">
+      <h2>Tu Nombre</h2>
+      <p class="hero-role">Artista 3D</p>
+    </header>
 
-      <article class="card featured">
-        <div class="media-wrapper">
-          <video autoplay loop muted playsinline poster="assets/miniatura-navidad.jpg">
-            <source src="assets/navidad.mp4" type="video/mp4">
-            Tu navegador no soporta vídeos HTML5.
-          </video>
-        </div>
-        <div class="card-info">
-          <span class="tag">Animación 3D</span>
+    <!-- IMAGEN GRANDE PRINCIPAL -->
+    <section class="big-showcase">
+      <div class="big-media-wrapper">
+        <!-- Puedes cambiar este vídeo/imagen por la obra principal que prefieras destacar -->
+        <video autoplay loop muted playsinline poster="assets/miniatura-navidad.jpg">
+          <source src="assets/navidad.mp4" type="video/mp4">
+          Tu navegador no soporta vídeos HTML5.
+        </video>
+      </div>
+      <div class="big-showcase-info">
+        <div>
           <h3>Escena Navideña</h3>
           <p>Estudio de iluminación tenue, atmósfera cálida y animación de cámara.</p>
         </div>
-      </article>
+        <span class="tag">Animación 3D</span>
+      </div>
+    </section>
+
+    <!-- 3 COLUMNAS DEBAJO DE LA IMAGEN GRANDE -->
+    <section class="three-columns">
 
       <article class="card">
         <div class="media-wrapper">
@@ -398,7 +433,7 @@
         <div class="card-info">
           <span class="tag">Modelado 3D</span>
           <h3>Unidad Robótica</h3>
-          <p>Modelado hard-surface y estudio de materiales metálicos en tonos neutros.</p>
+          <p>Modelado hard-surface y materiales metálicos en tonos neutros.</p>
         </div>
       </article>
 
@@ -409,11 +444,24 @@
         <div class="card-info">
           <span class="tag">Ilustración 2D</span>
           <h3>Estudio a Lápiz</h3>
-          <p>Boceto tradicional en grafito sobre papel, enfocado en luz, sombra y anatomía.</p>
+          <p>Boceto tradicional en grafito sobre papel y estudio de luz y sombra.</p>
         </div>
       </article>
 
-    </div>
+      <article class="card">
+        <div class="media-wrapper">
+          <!-- Cambia "assets/obra-extra.jpg" por tu tercera imagen o render -->
+          <img src="assets/obra-extra.jpg" alt="Tercera obra">
+        </div>
+        <div class="card-info">
+          <span class="tag">Proyecto 3D</span>
+          <h3>Nueva Obra</h3>
+          <p>Añade aquí el título y la descripción de tu próxima pieza.</p>
+        </div>
+      </article>
+
+    </section>
+
   </main>
 
 </body>
