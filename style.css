@@ -1,10 +1,10 @@
 :root {
-  --bg-color: #f4f1ea;       /* Marfil / papel piedra suave */
-  --card-bg: #faf8f5;        /* Blanco cálido */
-  --text-main: #22211e;      /* Carbón oscuro (menos duro que negro puro) */
-  --text-muted: #68645c;     /* Gris cálido para descripciones */
-  --accent: #b85d3b;         /* Terracota / arcilla suave */
-  --border: #e3dfd5;
+  --bg-color: #eef1f4;       /* Gris niebla claro */
+  --card-bg: #ffffff;        /* Blanco limpio */
+  --text-main: #1e242b;      /* Pizarra oscuro */
+  --text-muted: #5a6572;     /* Gris azulado medio */
+  --accent: #3d648c;         /* Azul pizarra creativo */
+  --border: #d8dfe6;
 }
 
 * {
@@ -121,12 +121,12 @@ body {
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(34, 33, 30, 0.06);
+  box-shadow: 0 10px 25px rgba(30, 36, 43, 0.07);
 }
 
 .media-wrapper {
   width: 100%;
-  background-color: #ebe6dc;
+  background-color: #e2e7ec;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -144,12 +144,12 @@ body {
 
 .sketch-frame {
   padding: 1.5rem;
-  background-color: #ebe6dc;
+  background-color: #e2e7ec;
 }
 
 .sketch-frame img {
   border-radius: 4px;
-  box-shadow: 0 6px 18px rgba(34, 33, 30, 0.08);
+  box-shadow: 0 6px 18px rgba(30, 36, 43, 0.08);
   object-fit: contain;
 }
 
