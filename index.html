@@ -80,3 +80,341 @@
       font-weight: 600;
       line-height: 1.15;
       color: var(--petrol);
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.3px;
+    }
+
+    .job-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(31, 85, 112, 0.65);
+      margin-bottom: 1rem;
+    }
+
+    /* UBICACIÓN Y TITULACIÓN */
+    .education-box {
+      font-size: 0.81rem;
+      color: var(--charcoal);
+      line-height: 1.45;
+    }
+
+    .education-box .city {
+      display: block;
+      font-weight: 600;
+      color: var(--petrol);
+      margin-bottom: 0.2rem;
+    }
+
+    /* SEPARADORES EN AZUL GRISÁCEO */
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(127, 166, 174, 0.45);
+      width: 100%;
+      margin: 1.1rem 0;
+    }
+
+    /* ESTADO DE COMISIONES */
+    .commission-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .commission-status .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .commission-status.open {
+      background-color: rgba(127, 166, 174, 0.2);
+      color: var(--petrol);
+      border: 1px solid rgba(127, 166, 174, 0.55);
+    }
+
+    .commission-status.open .dot {
+      background-color: var(--petrol);
+    }
+
+    .commission-status.closed {
+      background-color: rgba(58, 63, 60, 0.08);
+      color: var(--charcoal);
+      border: 1px solid rgba(58, 63, 60, 0.25);
+    }
+
+    .commission-status.closed .dot {
+      background-color: var(--charcoal);
+    }
+
+    /* CURRÍCULUM Y EMAIL */
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+      width: 100%;
+    }
+
+    .cv-link {
+      display: inline-block;
+      padding: 0.44rem 0.95rem;
+      background-color: var(--petrol);
+      color: #FCF8F2;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border-bottom: 2px solid var(--slate-blue);
+      transition: opacity 0.2s;
+    }
+
+    .cv-link:hover {
+      opacity: 0.9;
+    }
+
+    .email-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--petrol);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--slate-blue);
+      padding-bottom: 1px;
+      word-break: break-all;
+    }
+
+    .email-link:hover {
+      color: var(--charcoal);
+      border-bottom-color: var(--petrol);
+    }
+
+    /* COLUMNA DERECHA: GALERÍA DE OBRAS */
+    .main-content {
+      margin-left: 220px;
+      padding: 3rem 3rem 5rem;
+      max-width: 1120px;
+    }
+
+    .content-header {
+      margin-bottom: 2rem;
+      padding: 0.9rem 1.2rem;
+      background-color: rgba(127, 166, 174, 0.16);
+      border-left: 4px solid var(--petrol);
+      border-bottom: 1px solid rgba(127, 166, 174, 0.45);
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .content-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--petrol);
+    }
+
+    .content-header span {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--charcoal-muted);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .card.featured {
+      grid-column: 1 / -1;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid rgba(127, 166, 174, 0.45);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(31, 85, 112, 0.1);
+    }
+
+    /* MARCOS EN BEIGE ARENA (#F2DFBF) */
+    .media-wrapper {
+      width: 100%;
+      background-color: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-wrapper img,
+    .media-wrapper video {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sketch-frame {
+      padding: 1.5rem;
+      background-color: var(--sand);
+    }
+
+    .sketch-frame img {
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(58, 63, 60, 0.12);
+      object-fit: contain;
+    }
+
+    .card-info {
+      padding: 1.4rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--petrol);
+      background-color: rgba(127, 166, 174, 0.22);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.55rem;
+    }
+
+    .card.featured .tag {
+      background-color: var(--sand);
+      color: var(--petrol);
+      border: 1px solid rgba(127, 166, 174, 0.45);
+    }
+
+    .card-info h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+      color: var(--petrol);
+    }
+
+    .card-info p {
+      color: var(--charcoal-muted);
+      font-size: 0.93rem;
+    }
+
+    /* ADAPTACIÓN A MÓVIL Y PANTALLAS PEQUEÑAS */
+    @media (max-width: 850px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(127, 166, 174, 0.45);
+        padding: 2rem 1.5rem;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 2rem 1.5rem 4rem;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COLUMNA LATERAL IZQUIERDA FIJA -->
+  <aside class="sidebar">
+
+    <div class="avatar-wrapper">
+      <img src="assets/perfil.jpg" alt="Foto de perfil">
+    </div>
+
+    <h1>Tu Nombre</h1>
+    <p class="job-title">Artista 3D &amp; Ilustrador</p>
+
+    <div class="education-box">
+      <span class="city">Málaga</span>
+      Técnico superior de animaciones 3D, videojuegos y entornos interactivos.
+    </div>
+
+    <hr class="divider">
+
+    <div class="commission-status open">
+      <span class="dot"></span>
+      <span>Comisiones abiertas</span>
+    </div>
+
+    <hr class="divider">
+
+    <div class="contact-links">
+      <a href="assets/curriculum.pdf" target="_blank" class="cv-link">Ver Currículum</a>
+      <a href="mailto:tuemail@ejemplo.com" class="email-link">tuemail@ejemplo.com</a>
+    </div>
+
+  </aside>
+
+  <!-- COLUMNA DERECHA (GALERÍA DE TRABAJOS) -->
+  <main class="main-content">
+    <div class="content-header">
+      <h2>Obras Seleccionadas</h2>
+      <span>3D · Animación · Ilustración 2D</span>
+    </div>
+
+    <div class="gallery">
+
+      <article class="card featured">
+        <div class="media-wrapper">
+          <video autoplay loop muted playsinline poster="assets/miniatura-navidad.jpg">
+            <source src="assets/navidad.mp4" type="video/mp4">
+            Tu navegador no soporta vídeos HTML5.
+          </video>
+        </div>
+        <div class="card-info">
+          <span class="tag">Animación 3D</span>
+          <h3>Escena Navideña</h3>
+          <p>Estudio de iluminación tenue, atmósfera cálida y animación de cámara.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media-wrapper">
+          <img src="assets/robot.jpg" alt="Modelo 3D de robot gris">
+        </div>
+        <div class="card-info">
+          <span class="tag">Modelado 3D</span>
+          <h3>Unidad Robótica</h3>
+          <p>Modelado hard-surface y estudio de materiales metálicos en tonos neutros.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media-wrapper sketch-frame">
+          <img src="assets/dibujo-lapiz.jpg" alt="Ilustración a lápiz sobre papel">
+        </div>
+        <div class="card-info">
+          <span class="tag">Ilustración 2D</span>
+          <h3>Estudio a Lápiz</h3>
+          <p>Boceto tradicional en grafito sobre papel, enfocado en luz, sombra y anatomía.</p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+</body>
+</html>
