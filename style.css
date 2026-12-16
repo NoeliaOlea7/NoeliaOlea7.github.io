@@ -1,10 +1,10 @@
 :root {
-  --bg-color: #141416;       /* Gris carbón neutro (sala de exposición) */
-  --card-bg: #1c1c20;        /* Fondo sutil para las tarjetas */
-  --text-main: #f3f3f5;      /* Blanco roto suave */
-  --text-muted: #9e9ea8;     /* Gris medio para descripciones */
-  --accent: #d4af37;         /* Dorado cálido sutil */
-  --border: #2a2a30;
+  --bg-color: #f4f1ea;       /* Marfil / papel piedra suave */
+  --card-bg: #faf8f5;        /* Blanco cálido */
+  --text-main: #22211e;      /* Carbón oscuro (menos duro que negro puro) */
+  --text-muted: #68645c;     /* Gris cálido para descripciones */
+  --accent: #b85d3b;         /* Terracota / arcilla suave */
+  --border: #e3dfd5;
 }
 
 * {
@@ -24,7 +24,6 @@ body {
   line-height: 1.6;
 }
 
-/* NAVEGACIÓN */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -49,10 +48,9 @@ body {
 }
 
 .navbar nav a:hover {
-  color: var(--text-main);
+  color: var(--accent);
 }
 
-/* HERO */
 .hero {
   max-width: 1100px;
   margin: 3rem auto 5rem;
@@ -75,9 +73,9 @@ body {
 
 .btn {
   display: inline-block;
-  padding: 0.8rem 1.6rem;
-  background-color: var(--text-main);
-  color: var(--bg-color);
+  padding: 0.85rem 1.6rem;
+  background-color: var(--accent);
+  color: #ffffff;
   text-decoration: none;
   font-weight: 600;
   border-radius: 6px;
@@ -86,10 +84,9 @@ body {
 }
 
 .btn:hover {
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
-/* CONTENEDORES GENERALES */
 .container {
   max-width: 1100px;
   margin: 0 auto 6rem;
@@ -104,14 +101,12 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-/* GALERÍA */
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
 }
 
-/* La pieza destacada (tu vídeo) ocupa todo el ancho arriba */
 .card.featured {
   grid-column: 1 / -1;
 }
@@ -121,16 +116,17 @@ body {
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(34, 33, 30, 0.06);
 }
 
 .media-wrapper {
   width: 100%;
-  background-color: #0e0e10;
+  background-color: #ebe6dc;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -146,15 +142,14 @@ body {
   display: block;
 }
 
-/* Marco especial para dibujos a lápiz en papel blanco */
 .sketch-frame {
   padding: 1.5rem;
-  background-color: #242429;
+  background-color: #ebe6dc;
 }
 
 .sketch-frame img {
   border-radius: 4px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 18px rgba(34, 33, 30, 0.08);
   object-fit: contain;
 }
 
@@ -167,6 +162,7 @@ body {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 1px;
+  font-weight: 600;
   color: var(--accent);
   margin-bottom: 0.5rem;
 }
@@ -181,7 +177,6 @@ body {
   font-size: 0.95rem;
 }
 
-/* SOBRE MÍ */
 .about p {
   max-width: 700px;
   color: var(--text-muted);
@@ -208,7 +203,6 @@ body {
   color: var(--text-main);
 }
 
-/* CONTACTO */
 .footer p {
   color: var(--text-muted);
   margin-bottom: 1rem;
@@ -219,7 +213,7 @@ body {
   font-size: 1.3rem;
   color: var(--text-main);
   text-decoration: none;
-  border-bottom: 1px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
   padding-bottom: 2px;
   margin-bottom: 2rem;
 }
@@ -242,10 +236,9 @@ body {
 
 .copyright {
   font-size: 0.85rem;
-  opacity: 0.6;
+  opacity: 0.65;
 }
 
-/* ADAPTACIÓN A MÓVILES */
 @media (max-width: 768px) {
   .gallery {
     grid-template-columns: 1fr;
