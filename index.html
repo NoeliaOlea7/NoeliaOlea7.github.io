@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tu Nombre — Portfolio Creativo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg-color: #FFF4DE;
+      --sidebar-bg: #FAF0DA;
       --card-bg: #FFFDF9;
       --surface-soft: #F5E8CE;
       --text-main: #2F3E4E;
@@ -36,92 +37,191 @@
       line-height: 1.6;
     }
 
-    /* NAVEGACIÓN */
-    .navbar {
+    /* ESTRUCTURA PRINCIPAL DE 2 COLUMNAS */
+    .layout {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1100px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 2rem 1.5rem;
+      min-height: 100vh;
     }
 
-    .logo {
+    /* COLUMNA LATERAL IZQUIERDA (FIJA EN ESCRITORIO) */
+    .sidebar {
+      width: 340px;
+      flex-shrink: 0;
+      background-color: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 3rem 2rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 2px;
-      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background-color: rgba(31, 138, 138, 0.1);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .role {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .bio {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .bio strong {
       color: var(--text-main);
     }
 
-    .navbar nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
-      transition: color 0.3s;
+    .sidebar-section {
+      margin-bottom: 1.75rem;
     }
 
-    .navbar nav a:hover {
+    .sidebar-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tools span {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-warm);
+      padding: 0.3rem 0.75rem;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .sidebar-nav a:hover {
+      color: var(--accent);
+      padding-left: 4px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+
+    .email-link {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent-warm);
+      padding-bottom: 2px;
+      margin-bottom: 0.9rem;
+      word-break: break-all;
+    }
+
+    .email-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .socials a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .socials a:hover {
       color: var(--accent);
     }
 
-    /* HERO */
-    .hero {
-      max-width: 1100px;
-      margin: 3rem auto 5rem;
-      padding: 0 1.5rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      font-weight: 600;
-      margin-bottom: 1rem;
-      letter-spacing: -0.5px;
-      color: var(--text-main);
-    }
-
-    .hero p {
+    .copyright {
+      font-size: 0.8rem;
       color: var(--text-muted);
-      font-size: 1.15rem;
-      max-width: 600px;
+      opacity: 0.8;
+    }
+
+    /* COLUMNA DERECHA: GALERÍA DE OBRAS */
+    .main-content {
+      flex: 1;
+      padding: 3rem 2.5rem 5rem;
+    }
+
+    .content-header {
       margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 1.65rem;
-      background-color: var(--accent);
-      color: #FFFDF9;
-      text-decoration: none;
-      font-weight: 600;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      border-bottom: 3px solid var(--accent-warm);
-      transition: opacity 0.3s, transform 0.2s;
-    }
-
-    .btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    /* CONTENEDORES GENERALES */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto 6rem;
-      padding: 0 1.5rem;
-    }
-
-    .section-title {
+    .content-header h2 {
       font-size: 1.4rem;
       font-weight: 600;
-      margin-bottom: 2rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--border);
       color: var(--text-main);
     }
 
-    /* GALERÍA */
+    .content-header span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
     .gallery {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -158,7 +258,7 @@
     .media-wrapper video {
       width: 100%;
       height: auto;
-      max-height: 550px;
+      max-height: 520px;
       object-fit: cover;
       display: block;
     }
@@ -175,4 +275,162 @@
     }
 
     .card-info {
-      padding
+      padding: 1.4rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: rgba(31, 138, 138, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.55rem;
+    }
+
+    .card.featured .tag {
+      color: #8F5312;
+      background-color: rgba(232, 160, 76, 0.22);
+    }
+
+    .card-info h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .card-info p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* ADAPTACIÓN A TABLET Y MÓVIL */
+    @media (max-width: 900px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 2rem 1.5rem;
+      }
+
+      .main-content {
+        padding: 2rem 1.5rem 4rem;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- COLUMNA LATERAL IZQUIERDA (TU INFORMACIÓN) -->
+    <aside class="sidebar">
+      <div>
+        <span class="brand-badge">Portfolio</span>
+        <h1>Tu Nombre</h1>
+        <p class="role">Artista 3D &amp; Ilustrador</p>
+
+        <p class="bio">
+          Hola, soy <strong>Tu Nombre</strong>. Creo personajes, escenas y movimiento desde el boceto inicial a lápiz hasta el modelado y la iluminación 3D.
+        </p>
+
+        <div class="sidebar-section">
+          <p class="sidebar-label">Herramientas</p>
+          <div class="tools">
+            <span>Blender</span>
+            <span>Ilustración a lápiz</span>
+            <span>Photoshop / Krita</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="sidebar-label">Ir a obra</p>
+          <a href="#obra-navidad">01. Escena Navideña (3D)</a>
+          <a href="#obra-robot">02. Unidad Robótica (3D)</a>
+          <a href="#obra-lapiz">03. Estudio a Lápiz (2D)</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-label">Contacto</p>
+        <a href="mailto:tuemail@ejemplo.com" class="email-link">tuemail@ejemplo.com</a>
+
+        <div class="socials">
+          <a href="#" target="_blank">ArtStation</a>
+          <a href="#" target="_blank">Instagram</a>
+          <a href="#" target="_blank">LinkedIn</a>
+        </div>
+
+        <p class="copyright">© 2026 Tu Nombre</p>
+      </div>
+    </aside>
+
+    <!-- COLUMNA DERECHA (GALERÍA DE TRABAJOS) -->
+    <main class="main-content">
+      <div class="content-header">
+        <h2>Obras Seleccionadas</h2>
+        <span>3D · Animación · Ilustración 2D</span>
+      </div>
+
+      <div class="gallery">
+
+        <!-- PIEZA 1: ANIMACIÓN NAVIDEÑA -->
+        <article id="obra-navidad" class="card featured">
+          <div class="media-wrapper">
+            <video autoplay loop muted playsinline poster="assets/miniatura-navidad.jpg">
+              <source src="assets/navidad.mp4" type="video/mp4">
+              Tu navegador no soporta vídeos HTML5.
+            </video>
+          </div>
+          <div class="card-info">
+            <span class="tag">Animación 3D</span>
+            <h3>Escena Navideña</h3>
+            <p>Estudio de iluminación tenue, atmósfera cálida y animación de cámara.</p>
+          </div>
+        </article>
+
+        <!-- PIEZA 2: ROBOT GRIS -->
+        <article id="obra-robot" class="card">
+          <div class="media-wrapper">
+            <img src="assets/robot.jpg" alt="Modelo 3D de robot gris">
+          </div>
+          <div class="card-info">
+            <span class="tag">Modelado 3D</span>
+            <h3>Unidad Robótica</h3>
+            <p>Modelado hard-surface y estudio de materiales metálicos en tonos neutros.</p>
+          </div>
+        </article>
+
+        <!-- PIEZA 3: ILUSTRACIÓN A LÁPIZ -->
+        <article id="obra-lapiz" class="card">
+          <div class="media-wrapper sketch-frame">
+            <img src="assets/dibujo-lapiz.jpg" alt="Ilustración a lápiz sobre papel">
+          </div>
+          <div class="card-info">
+            <span class="tag">Ilustración 2D</span>
+            <h3>Estudio a Lápiz</h3>
+            <p>Boceto tradicional en grafito sobre papel, enfocado en luz, sombra y anatomía.</p>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>
+  
