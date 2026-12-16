@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tu Nombre — Portfolio Creativo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg-color: #FFF4DE;
-      --sidebar-bg: #FAF0DA;
+      --sidebar-bg: #FFFDF9;     /* Mismo matiz cálido, mucho más tirando a blanco */
       --card-bg: #FFFDF9;
       --surface-soft: #F5E8CE;
       --text-main: #2F3E4E;
@@ -37,32 +37,33 @@
       line-height: 1.55;
     }
 
-    /* COLUMNA LATERAL IZQUIERDA COMPLETAMENTE FIJA (SIN SCROLL) */
+    /* COLUMNA LATERAL IZQUIERDA (UN TERCIO MÁS ESTRECHA: 220px) */
     .sidebar {
       position: fixed;
       top: 0;
       left: 0;
-      width: 330px;
+      width: 220px;
       height: 100vh;
       overflow: hidden;
       background-color: var(--sidebar-bg);
       border-right: 1px solid var(--border);
-      padding: 2.25rem 2rem;
+      padding: 2rem 1.4rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      text-align: center;
+      align-items: flex-start;
+      text-align: left;
     }
 
-    /* FOTO CIRCULAR */
+    /* FOTO CIRCULAR SIN BORDE DE COLOR */
     .avatar-wrapper {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 1.1rem;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 1rem;
       border-radius: 50%;
       overflow: hidden;
-      border: 3px solid var(--accent-warm);
       background-color: var(--surface-soft);
+      box-shadow: 0 4px 12px rgba(47, 62, 78, 0.08);
       flex-shrink: 0;
     }
 
@@ -73,25 +74,27 @@
       display: block;
     }
 
-    /* NOMBRE Y PUESTO */
+    /* NOMBRE CON TIPOGRAFÍA ORIGINAL Y PUESTO */
     .sidebar h1 {
-      font-size: 1.55rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.45rem;
       font-weight: 600;
-      line-height: 1.2;
+      line-height: 1.15;
       color: var(--text-main);
       margin-bottom: 0.3rem;
+      letter-spacing: -0.3px;
     }
 
     .job-title {
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       font-weight: 500;
-      color: rgba(58, 82, 106, 0.72); /* Azul grisáceo con ligera transparencia */
-      margin-bottom: 1.1rem;
+      color: rgba(58, 82, 106, 0.68); /* Azul grisáceo con ligera transparencia */
+      margin-bottom: 1rem;
     }
 
-    /* UBICACIÓN Y ESTUDIOS */
+    /* UBICACIÓN Y ESTUDIOS ALINEADOS A LA IZQUIERDA */
     .education-box {
-      font-size: 0.88rem;
+      font-size: 0.81rem;
       color: var(--text-main);
       line-height: 1.45;
     }
@@ -108,33 +111,32 @@
       border: none;
       border-top: 1px solid var(--border);
       width: 100%;
-      margin: 1.25rem 0;
+      margin: 1.1rem 0;
     }
 
-    /* ESTADO DE COMISIONES */
+    /* ESTADO DE COMISIONES ALINEADO A LA IZQUIERDA */
     .commission-status {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.45rem 0.95rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
+      gap: 0.45rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 16px;
+      font-size: 0.78rem;
       font-weight: 600;
-      margin: 0 auto;
     }
 
     .commission-status .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     /* Estilo cuando están ABIERTAS */
     .commission-status.open {
       background-color: rgba(31, 138, 138, 0.12);
       color: #166B6B;
-      border: 1px solid rgba(31, 138, 138, 0.3);
+      border: 1px solid rgba(31, 138, 138, 0.28);
     }
 
     .commission-status.open .dot {
@@ -145,28 +147,29 @@
     .commission-status.closed {
       background-color: rgba(184, 74, 57, 0.12);
       color: #8F3527;
-      border: 1px solid rgba(184, 74, 57, 0.3);
+      border: 1px solid rgba(184, 74, 57, 0.28);
     }
 
     .commission-status.closed .dot {
       background-color: #B84A39;
     }
 
-    /* CURRÍCULUM Y EMAIL */
+    /* CURRÍCULUM Y EMAIL ALINEADOS A LA IZQUIERDA */
     .contact-links {
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.65rem;
+      width: 100%;
     }
 
     .cv-link {
       display: inline-block;
-      padding: 0.45rem 1.1rem;
+      padding: 0.42rem 0.95rem;
       background-color: var(--accent);
       color: #FFFDF9;
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 600;
       border-radius: 6px;
       border-bottom: 2px solid var(--accent-warm);
@@ -178,7 +181,7 @@
     }
 
     .email-link {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--text-main);
       text-decoration: none;
@@ -192,11 +195,11 @@
       border-bottom-color: var(--accent);
     }
 
-    /* COLUMNA DERECHA: GALERÍA DE OBRAS (CON SCROLL NORMAL) */
+    /* COLUMNA DERECHA: GALERÍA DE OBRAS */
     .main-content {
-      margin-left: 330px; /* Deja espacio exacto para la columna izquierda fija */
+      margin-left: 220px; /* Ajustado al nuevo ancho de 220px */
       padding: 3rem 3rem 5rem;
-      max-width: 1050px;
+      max-width: 1120px;
     }
 
     .content-header {
@@ -333,9 +336,8 @@
   <!-- COLUMNA LATERAL IZQUIERDA FIJA -->
   <aside class="sidebar">
 
-    <!-- 1. FOTO CIRCULAR -->
+    <!-- 1. FOTO CIRCULAR SIN BORDE DE COLOR -->
     <div class="avatar-wrapper">
-      <!-- Guarda tu foto de perfil en assets/perfil.jpg -->
       <img src="assets/perfil.jpg" alt="Foto de perfil">
     </div>
 
@@ -363,7 +365,6 @@
 
     <!-- 7. CURRÍCULUM E EMAIL -->
     <div class="contact-links">
-      <!-- Guarda tu CV en PDF dentro de assets/curriculum.pdf -->
       <a href="assets/curriculum.pdf" target="_blank" class="cv-link">Ver Currículum</a>
       <a href="mailto:tuemail@ejemplo.com" class="email-link">tuemail@ejemplo.com</a>
     </div>
@@ -401,4 +402,25 @@
         </div>
         <div class="card-info">
           <span class="tag">Modelado 3D</span>
-          <h3>
+          <h3>Unidad Robótica</h3>
+          <p>Modelado hard-surface y estudio de materiales metálicos en tonos neutros.</p>
+        </div>
+      </article>
+
+      <!-- PIEZA 3: ILUSTRACIÓN A LÁPIZ -->
+      <article class="card">
+        <div class="media-wrapper sketch-frame">
+          <img src="assets/dibujo-lapiz.jpg" alt="Ilustración a lápiz sobre papel">
+        </div>
+        <div class="card-info">
+          <span class="tag">Ilustración 2D</span>
+          <h3>Estudio a Lápiz</h3>
+          <p>Boceto tradicional en grafito sobre papel, enfocado en luz, sombra y anatomía.</p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+</body>
+</html>
