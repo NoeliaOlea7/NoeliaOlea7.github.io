@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tu Nombre · Artista 2D/3D</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:ital,wght@0,300;0,500;1,500&family=Italiana&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,500&family=Italiana&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#F3E9DA;color:#24345C;font:300 .9rem/1.7 Inter,sans-serif}
-h1,h2{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1.1}
-h3{font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+body{background:#F3E9DA;color:#24345C;font:400 1.05rem/1.6 "EB Garamond",serif}
+h3{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 
 /* Columna izquierda */
 .lateral{position:fixed;top:0;bottom:0;left:0;width:300px;overflow:hidden;padding:4vh 1.75rem;background:#FAF5EC;border-right:1px solid #24345C1f;text-align:center}
 .foto{display:block;width:min(160px,22vh);height:min(160px,22vh);margin:0 auto 2vh;border-radius:50%;object-fit:cover;background:#E8DCC9}
-.lateral h2{font-family:Italiana,serif;font-weight:400;font-size:2.3rem}
-.rol{font-style:italic;color:#24345C99;margin-top:.4rem;font-size:.7rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase}
+.lateral h2{font-family:Italiana,serif;font-weight:400;font-size:2.3rem;line-height:1.1}
+.rol{font-family:Inter,sans-serif;font-style:italic;font-weight:500;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#24345C99;margin-top:.4rem}
 .linea{border:0;border-top:1px solid #24345C;margin:1rem 0}
 .lateral section{margin-top:2vh}
 .lateral h3{margin-bottom:.4rem;opacity:.65}
@@ -27,9 +26,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #24345C;outline-offset:4p
 /* Contenido */
 main{margin-left:300px;padding:1.5rem 2rem 4rem}
 .portada{display:block;width:100%;height:280px;object-fit:cover;border-radius:12px;background:#E8DCC9}
-.cabecera{padding:1.75rem 0 1rem}
-.cabecera h1{font-size:2.2rem}
-.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0}
 .filtros button{font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:.4rem .9rem;cursor:pointer}
 .filtros button[aria-pressed=true]{background:#24345C;color:#FAF5EC}
 
@@ -72,7 +69,6 @@ dialog img{display:block;max-width:90vw;max-height:90vh;cursor:zoom-out}
 
 <main>
   <img class="portada" src="assets/portada.jpg" alt="Obra destacada">
-  <header class="cabecera"><h1>Portfolio</h1></header>
   <nav class="filtros" aria-label="Categorías">
     <button aria-pressed="true" data-f="todo">Todo</button>
     <button aria-pressed="false" data-f="modelado">Modelado 3D</button>
