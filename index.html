@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu Nombre — Portfolio Creativo</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fuente moderna y limpia desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="logo">TU NOMBRE</div>
+    <nav>
+      <a href="#proyectos">Obras</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- PRESENTACIÓN (HERO) -->
+  <section class="hero">
+    <h1>Artista 3D &amp; Ilustrador</h1>
+    <p>Explorando la narrativa visual a través del modelado 3D, la animación y el dibujo tradicional.</p>
+    <a href="#proyectos" class="btn">Ver obras seleccionadas</a>
+  </section>
+
+  <!-- GALERÍA ÚNICA DE OBRAS -->
+  <main id="proyectos" class="container">
+    <h2 class="section-title">Obras Seleccionadas</h2>
+    
+    <div class="gallery">
+
+      <!-- PIEZA 1: ANIMACIÓN NAVIDEÑA (VÍDEO) -->
+      <article class="card featured">
+        <div class="media-wrapper">
+          <!-- Reemplaza "navidad.mp4" por el nombre de tu archivo de vídeo en la carpeta assets -->
+          <video autoplay loop muted playsinline poster="assets/miniatura-navidad.jpg">
+            <source src="assets/navidad.mp4" type="video/mp4">
+            Tu navegador no soporta vídeos HTML5.
+          </video>
+        </div>
+        <div class="card-info">
+          <span class="tag">Animación 3D</span>
+          <h3>Escena Navideña</h3>
+          <p>Estudio de iluminación tenue, atmósfera cálida y animación de cámara.</p>
+        </div>
+      </article>
+
+      <!-- PIEZA 2: ROBOT GRIS (MODELADO 3D) -->
+      <article class="card">
+        <div class="media-wrapper">
+          <!-- Reemplaza "robot.jpg" por tu imagen -->
+          <img src="assets/robot.jpg" alt="Modelo 3D de robot gris">
+        </div>
+        <div class="card-info">
+          <span class="tag">Modelado 3D</span>
+          <h3>Unidad Robótica</h3>
+          <p>Modelado hard-surface y estudio de materiales metálicos en tonos neutros.</p>
+        </div>
+      </article>
+
+      <!-- PIEZA 3: ILUSTRACIÓN A LÁPIZ (CON MARCO SUTIL) -->
+      <article class="card">
+        <div class="media-wrapper sketch-frame">
+          <!-- Reemplaza "dibujo-lapiz.jpg" por tu ilustración -->
+          <img src="assets/dibujo-lapiz.jpg" alt="Ilustración a lápiz sobre papel">
+        </div>
+        <div class="card-info">
+          <span class="tag">Ilustración 2D</span>
+          <h3>Estudio a Lápiz</h3>
+          <p>Boceto tradicional en grafito sobre papel, enfocado en luz, sombra y anatomía.</p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi" class="container about">
+    <h2 class="section-title">Sobre mí</h2>
+    <p>
+      Hola, soy <strong>Tu Nombre</strong>. Me apasiona dar vida a ideas desde el boceto inicial en papel hasta escenas completas en 3D. Actualmente desarrollo proyectos personales centrados en el modelado, la iluminación atmosférica y la animación.
+    </p>
+    <div class="tools">
+      <span>Blender</span>
+      <span>Ilustración Tradicional</span>
+      <span>Photoshop / Krita</span>
+      <!-- Añade aquí los programas que uses -->
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <footer id="contacto" class="container footer">
+    <h2 class="section-title">Contacto</h2>
+    <p>¿Te gustaría charlar sobre algún proyecto o colaboración?</p>
+    <a href="mailto:tuemail@ejemplo.com" class="email-link">tuemail@ejemplo.com</a>
+    
+    <div class="socials">
+      <a href="#" target="_blank">ArtStation</a>
+      <a href="#" target="_blank">Instagram</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+    <p class="copyright">© 2026 Tu Nombre</p>
+  </footer>
+
+</body>
+</html>
