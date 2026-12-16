@@ -1,468 +1,108 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu Nombre — Portfolio Creativo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Nombre · Artista 2D/3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#F3E9DA;color:#24345C;font:300 .9rem/1.7 Inter,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1.1}
+h3{font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
 
-  <style>
-    :root {
-      --bg-color: #F6EBDC;          /* Fondo general suave derivado del beige arena */
-      --sidebar-bg: #FCF8F2;        /* Beige arena muy claro tirando a blanco para la columna */
-      --sand: #F2DFBF;              /* Beige arena: marcos de obras y superficies */
-      --slate-blue: #7FA6AE;        /* Azul grisáceo: fondos de sección suave y bordes */
-      --petrol: #1F5570;            /* Azul petróleo: títulos, enlaces y nombre */
-      --charcoal: #3A3F3C;          /* Gris carbón: texto principal */
-      --charcoal-muted: #5A625E;    /* Gris carbón suavizado para descripciones */
-      --card-bg: #FFFDF9;           /* Blanco cálido para el interior de las tarjetas */
-    }
+/* Columna izquierda */
+.lateral{position:fixed;top:0;bottom:0;left:0;width:300px;overflow-y:auto;padding:3rem 1.75rem;background:#FAF5EC;border-right:1px solid #24345C1f;text-align:center}
+.foto{display:block;width:160px;height:160px;margin:0 auto 1.25rem;border-radius:50%;object-fit:cover;background:#E8DCC9}
+.lateral h2{font-size:1.6rem}
+.lateral section{margin-top:2rem}
+.lateral h3{margin-bottom:.4rem;opacity:.65}
+.boton,.correo{display:block;margin-bottom:.4rem;padding:.7rem;border-radius:6px;background:#E8DCC9;color:#24345C;text-decoration:none;overflow-wrap:anywhere}
+.boton{background:#24345C;color:#FAF5EC;font-weight:500}
+a:hover{opacity:.7}
+a:focus-visible,button:focus-visible{outline:2px solid #24345C;outline-offset:4px}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+/* Contenido */
+main{margin-left:300px;padding:1.5rem 2rem 4rem}
+.portada{display:block;width:100%;height:280px;object-fit:cover;border-radius:12px;background:#E8DCC9}
+.cabecera{padding:1.75rem 0 1rem}
+.cabecera h1{font-size:2.2rem}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.filtros button{font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:.4rem .9rem;cursor:pointer}
+.filtros button[aria-pressed=true]{background:#24345C;color:#FAF5EC}
 
-    html {
-      scroll-behavior: smooth;
-    }
+/* Obras */
+.obras{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.obras video{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:contain;border-radius:4px;background:#E8DCC9}
+.ampliar{display:block;width:100%;aspect-ratio:1;border:0;border-radius:4px;background:#E8DCC9;cursor:zoom-in}
+.ampliar img{width:100%;height:100%;object-fit:cover}
+[hidden]{display:none!important}
 
-    body {
-      background-color: var(--bg-color);
-      color: var(--charcoal);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.55;
-    }
+/* Imagen ampliada */
+dialog{margin:auto;border:0;background:transparent;max-width:95vw}
+dialog::backdrop{background:#141c33f2}
+dialog img{display:block;max-width:90vw;max-height:90vh;cursor:zoom-out}
 
-    /* COLUMNA LATERAL IZQUIERDA FIJA (220PX, SIN SCROLL) */
-    .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 220px;
-      height: 100vh;
-      overflow: hidden;
-      background-color: var(--sidebar-bg);
-      border-right: 1px solid rgba(127, 166, 174, 0.45);
-      padding: 2rem 1.4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      text-align: left;
-    }
-
-    .avatar-wrapper {
-      width: 96px;
-      height: 96px;
-      margin-bottom: 1rem;
-      border-radius: 50%;
-      overflow: hidden;
-      background-color: var(--sand);
-      box-shadow: 0 4px 12px rgba(58, 63, 60, 0.1);
-      flex-shrink: 0;
-    }
-
-    .avatar-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .sidebar h1 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      line-height: 1.15;
-      color: var(--petrol);
-      margin-bottom: 0.3rem;
-      letter-spacing: -0.3px;
-    }
-
-    .job-title {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: rgba(31, 85, 112, 0.65);
-      margin-bottom: 1rem;
-    }
-
-    .education-box {
-      font-size: 0.81rem;
-      color: var(--charcoal);
-      line-height: 1.45;
-    }
-
-    .education-box .city {
-      display: block;
-      font-weight: 600;
-      color: var(--petrol);
-      margin-bottom: 0.2rem;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid rgba(127, 166, 174, 0.45);
-      width: 100%;
-      margin: 1.1rem 0;
-    }
-
-    .commission-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.38rem 0.75rem;
-      border-radius: 16px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .commission-status .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .commission-status.open {
-      background-color: rgba(127, 166, 174, 0.2);
-      color: var(--petrol);
-      border: 1px solid rgba(127, 166, 174, 0.55);
-    }
-
-    .commission-status.open .dot {
-      background-color: var(--petrol);
-    }
-
-    .commission-status.closed {
-      background-color: rgba(58, 63, 60, 0.08);
-      color: var(--charcoal);
-      border: 1px solid rgba(58, 63, 60, 0.25);
-    }
-
-    .commission-status.closed .dot {
-      background-color: var(--charcoal);
-    }
-
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.65rem;
-      width: 100%;
-    }
-
-    .cv-link {
-      display: inline-block;
-      padding: 0.44rem 0.95rem;
-      background-color: var(--petrol);
-      color: #FCF8F2;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border-radius: 6px;
-      border-bottom: 2px solid var(--slate-blue);
-      transition: opacity 0.2s;
-    }
-
-    .cv-link:hover {
-      opacity: 0.9;
-    }
-
-    .email-link {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--petrol);
-      text-decoration: none;
-      border-bottom: 1.5px solid var(--slate-blue);
-      padding-bottom: 1px;
-      word-break: break-all;
-    }
-
-    .email-link:hover {
-      color: var(--charcoal);
-      border-bottom-color: var(--petrol);
-    }
-
-    /* COLUMNA DERECHA PRINCIPAL */
-    .main-content {
-      margin-left: 220px;
-      padding: 2.5rem 3rem 5rem;
-      max-width: 1160px;
-    }
-
-    /* CABECERA SUPERIOR DERECHA (NOMBRE + PUESTO + LÍNEA) */
-    .top-hero-header {
-      padding-bottom: 1.25rem;
-      margin-bottom: 2rem;
-      border-bottom: 2px solid var(--petrol);
-    }
-
-    .top-hero-header h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 2.3rem;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--petrol);
-      margin-bottom: 0.25rem;
-    }
-
-    .top-hero-header .hero-role {
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--charcoal-muted);
-    }
-
-    /* IMAGEN GRANDE PRINCIPAL */
-    .big-showcase {
-      background-color: var(--card-bg);
-      border: 1px solid rgba(127, 166, 174, 0.45);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 2rem;
-    }
-
-    .big-media-wrapper {
-      width: 100%;
-      background-color: var(--sand);
-      overflow: hidden;
-    }
-
-    .big-media-wrapper img,
-    .big-media-wrapper video {
-      width: 100%;
-      height: 420px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .big-showcase-info {
-      padding: 1.15rem 1.4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .big-showcase-info h3 {
-      font-size: 1.1rem;
-      color: var(--petrol);
-      margin-bottom: 0.15rem;
-    }
-
-    .big-showcase-info p {
-      font-size: 0.9rem;
-      color: var(--charcoal-muted);
-    }
-
-    /* FILA DE 3 COLUMNAS DEBAJO DE LA IMAGEN GRANDE */
-    .three-columns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid rgba(127, 166, 174, 0.45);
-      border-radius: 10px;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(31, 85, 112, 0.1);
-    }
-
-    .media-wrapper {
-      width: 100%;
-      height: 210px;
-      background-color: var(--sand);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .media-wrapper img,
-    .media-wrapper video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .sketch-frame {
-      padding: 0.9rem;
-      background-color: var(--sand);
-    }
-
-    .sketch-frame img {
-      border-radius: 4px;
-      object-fit: contain;
-    }
-
-    .card-info {
-      padding: 1.1rem 1.2rem;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-weight: 600;
-      color: var(--petrol);
-      background-color: rgba(127, 166, 174, 0.22);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      margin-bottom: 0.45rem;
-    }
-
-    .card-info h3 {
-      font-size: 1.02rem;
-      margin-bottom: 0.25rem;
-      color: var(--petrol);
-    }
-
-    .card-info p {
-      color: var(--charcoal-muted);
-      font-size: 0.86rem;
-    }
-
-    /* ADAPTACIÓN A TABLET Y MÓVIL */
-    @media (max-width: 1000px) {
-      .three-columns {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 850px) {
-      .sidebar {
-        position: static;
-        width: 100%;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid rgba(127, 166, 174, 0.45);
-        padding: 2rem 1.5rem;
-      }
-
-      .main-content {
-        margin-left: 0;
-        padding: 2rem 1.5rem 4rem;
-      }
-
-      .big-media-wrapper img,
-      .big-media-wrapper video {
-        height: 260px;
-      }
-    }
-  </style>
+/* Móvil */
+@media(max-width:780px){
+  .lateral{position:static;width:auto;border:0}
+  main{margin:0;padding:1rem}
+  .portada{height:170px}
+  .obras{grid-template-columns:1fr 1fr}
+}
+</style>
 </head>
 <body>
 
-  <!-- COLUMNA LATERAL IZQUIERDA FIJA -->
-  <aside class="sidebar">
+<aside class="lateral">
+  <img class="foto" src="assets/perfil.jpg" alt="Foto de perfil">
+  <h2>Tu Nombre</h2>
+  <p>Artista 2D/3D</p>
+  <section><h3>Sobre mí</h3><p>Escribe aquí dos frases sobre lo que te gusta crear.</p></section>
+  <section><h3>Formación</h3><p>Técnico Superior en Animaciones 3D, Juegos y Entornos Interactivos. Málaga.</p></section>
+  <section><h3>Comisiones</h3><p>Abiertas</p></section>
+  <section>
+    <h3>Contacto</h3>
+    <a class="boton" href="assets/curriculum.pdf" target="_blank">Ver currículum</a>
+    <a class="correo" href="mailto:tuemail@ejemplo.com">tuemail@ejemplo.com</a>
+  </section>
+</aside>
 
-    <div class="avatar-wrapper">
-      <img src="assets/perfil.jpg" alt="Foto de perfil">
-    </div>
+<main>
+  <img class="portada" src="assets/portada.jpg" alt="Obra destacada">
+  <header class="cabecera"><h1>Portfolio</h1></header>
+  <nav class="filtros" aria-label="Categorías">
+    <button aria-pressed="true" data-f="todo">Todo</button>
+    <button aria-pressed="false" data-f="modelado">Modelado 3D</button>
+    <button aria-pressed="false" data-f="animacion">Animación</button>
+    <button aria-pressed="false" data-f="ilustracion">Ilustración</button>
+  </nav>
+  <div class="obras">
+    <video data-c="animacion" controls muted playsinline preload="metadata" poster="assets/miniatura-navidad.jpg" src="assets/navidad.mp4"></video>
+    <button class="ampliar" data-c="modelado"><img src="assets/robot.jpg" alt="Robot gris con luces azules"></button>
+    <button class="ampliar" data-c="ilustracion"><img src="assets/dibujo-lapiz.jpg" alt="Ilustración a lápiz"></button>
+    <button class="ampliar" data-c="modelado"><img src="assets/obra-extra.jpg" alt="Tercera obra"></button>
+  </div>
+</main>
 
-    <h1>Tu Nombre</h1>
-    <p class="job-title">Artista 3D &amp; Ilustrador</p>
+<dialog id="visor"><img alt=""></dialog>
 
-    <div class="education-box">
-      <span class="city">Málaga</span>
-      Técnico superior de animaciones 3D, videojuegos y entornos interactivos.
-    </div>
+<script>
+const visor = document.getElementById('visor');
+const grande = visor.querySelector('img');
 
-    <hr class="divider">
+document.querySelectorAll('.ampliar').forEach(b => b.onclick = () => {
+  const i = b.querySelector('img');
+  grande.src = i.src;
+  grande.alt = i.alt;
+  visor.showModal();
+});
+visor.onclick = () => visor.close();
 
-    <div class="commission-status open">
-      <span class="dot"></span>
-      <span>Comisiones abiertas</span>
-    </div>
-
-    <hr class="divider">
-
-    <div class="contact-links">
-      <a href="assets/curriculum.pdf" target="_blank" class="cv-link">Ver Currículum</a>
-      <a href="mailto:tuemail@ejemplo.com" class="email-link">tuemail@ejemplo.com</a>
-    </div>
-
-  </aside>
-
-  <!-- COLUMNA DERECHA PRINCIPAL -->
-  <main class="main-content">
-
-    <!-- CABECERA SUPERIOR DERECHA CON NOMBRE, PUESTO Y LÍNEA -->
-    <header class="top-hero-header">
-      <h2>Tu Nombre</h2>
-      <p class="hero-role">Artista 3D</p>
-    </header>
-
-    <!-- IMAGEN GRANDE PRINCIPAL -->
-    <section class="big-showcase">
-      <div class="big-media-wrapper">
-        <!-- Puedes cambiar este vídeo/imagen por la obra principal que prefieras destacar -->
-        <video autoplay loop muted playsinline poster="assets/miniatura-navidad.jpg">
-          <source src="assets/navidad.mp4" type="video/mp4">
-          Tu navegador no soporta vídeos HTML5.
-        </video>
-      </div>
-      <div class="big-showcase-info">
-        <div>
-          <h3>Escena Navideña</h3>
-          <p>Estudio de iluminación tenue, atmósfera cálida y animación de cámara.</p>
-        </div>
-        <span class="tag">Animación 3D</span>
-      </div>
-    </section>
-
-    <!-- 3 COLUMNAS DEBAJO DE LA IMAGEN GRANDE -->
-    <section class="three-columns">
-
-      <article class="card">
-        <div class="media-wrapper">
-          <img src="assets/robot.jpg" alt="Modelo 3D de robot gris">
-        </div>
-        <div class="card-info">
-          <span class="tag">Modelado 3D</span>
-          <h3>Unidad Robótica</h3>
-          <p>Modelado hard-surface y materiales metálicos en tonos neutros.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="media-wrapper sketch-frame">
-          <img src="assets/dibujo-lapiz.jpg" alt="Ilustración a lápiz sobre papel">
-        </div>
-        <div class="card-info">
-          <span class="tag">Ilustración 2D</span>
-          <h3>Estudio a Lápiz</h3>
-          <p>Boceto tradicional en grafito sobre papel y estudio de luz y sombra.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="media-wrapper">
-          <!-- Cambia "assets/obra-extra.jpg" por tu tercera imagen o render -->
-          <img src="assets/obra-extra.jpg" alt="Tercera obra">
-        </div>
-        <div class="card-info">
-          <span class="tag">Proyecto 3D</span>
-          <h3>Nueva Obra</h3>
-          <p>Añade aquí el título y la descripción de tu próxima pieza.</p>
-        </div>
-      </article>
-
-    </section>
-
-  </main>
-
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('[data-c]').forEach(o => o.hidden = b.dataset.f !== 'todo' && o.dataset.c !== b.dataset.f);
+});
+</script>
 </body>
 </html>
