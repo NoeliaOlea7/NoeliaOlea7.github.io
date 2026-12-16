@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Nombre | Portfolio creativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fondo:#1F3044;--texto:#F4EDE4;--turquesa:#5CC8C4;--ambar:#F2B66D;--papel:#F7F2E9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 1.05rem/1.7 "Nunito Sans",sans-serif}
+header,section,footer{max-width:960px;margin:auto;padding:3rem 1.25rem}
+h1,h2{font-family:Fraunces,serif;line-height:1.15;margin:0 0 1rem}
+h1{font-size:clamp(2.5rem,8vw,4.5rem)}
+a{color:var(--turquesa)}
+a:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem}
+h2{border-bottom:3px solid var(--ambar);padding-bottom:.4rem}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+figure{margin:0}
+.hueco{position:relative;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:1rem;border:2px dashed var(--turquesa);border-radius:10px;overflow:hidden}
+.hueco img,.hueco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--fondo)}
+.papel img{background:var(--papel);padding:12px}
+.ancho{aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tu Nombre</h1>
+  <p>Modelado 3D, animación 3D e ilustración 2D.</p>
+  <nav><a href="#animacion">Animación</a><a href="#modelado">Modelado</a><a href="#ilustracion">Ilustración</a><a href="#sobre">Sobre mí</a></nav>
+</header>
+
+<section id="animacion">
+  <h2>Animación 3D</h2>
+  <figure>
+    <div class="hueco ancho">Aquí va tu video: media/navidad.mp4
+      <video src="media/navidad.mp4" controls preload="metadata" onerror="this.remove()"></video>
+    </div>
+    <figcaption>Título del corto. Cuenta en una frase qué pasa y qué hiciste tú.</figcaption>
+  </figure>
+</section>
+
+<section id="modelado">
+  <h2>Modelado 3D</h2>
+  <div class="galeria">
+    <figure><div class="hueco">media/robot.jpg<img src="media/robot.jpg" alt="Robot gris con luces azules" onerror="this.remove()"></div><figcaption>Robot, render final</figcaption></figure>
+    <figure><div class="hueco">media/robot-malla.jpg<img src="media/robot-malla.jpg" alt="Malla del robot" onerror="this.remove()"></div><figcaption>Robot, vista de malla</figcaption></figure>
+  </div>
+</section>
+
+<section id="ilustracion">
+  <h2>Ilustración 2D</h2>
+  <div class="galeria">
+    <figure><div class="hueco papel">media/dibujo1.jpg<img src="media/dibujo1.jpg" alt="Ilustración a lápiz 1" onerror="this.remove()"></div><figcaption>Título del dibujo</figcaption></figure>
+    <figure><div class="hueco papel">media/dibujo2.jpg<img src="media/dibujo2.jpg" alt="Ilustración a lápiz 2" onerror="this.remove()"></div><figcaption>Título del dibujo</figcaption></figure>
+  </div>
+</section>
+
+<section id="sobre">
+  <h2>Sobre mí</h2>
+  <p>Escribe aquí quién eres, qué estás aprendiendo, qué programas usas y qué tipo de proyectos te gustaría hacer.</p>
+</section>
+
+<footer>
+  <p>¿Hablamos? <a href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a></p>
+</footer>
+</body>
+</html>
