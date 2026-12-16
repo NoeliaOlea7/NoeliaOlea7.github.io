@@ -9,15 +9,14 @@
 
   <style>
     :root {
-      --bg-color: #FFF4DE;
-      --sidebar-bg: #FFFDF9;     /* Mismo matiz cálido, mucho más tirando a blanco */
-      --card-bg: #FFFDF9;
-      --surface-soft: #F5E8CE;
-      --text-main: #2F3E4E;
-      --text-muted: #556677;
-      --accent: #1F8A8A;
-      --accent-warm: #E8A04C;
-      --border: #E5D5B7;
+      --bg-color: #F6EBDC;          /* Fondo general suave derivado del beige arena */
+      --sidebar-bg: #FCF8F2;        /* Beige arena muy claro tirando a blanco para la columna */
+      --sand: #F2DFBF;              /* Beige arena: marcos de obras y superficies */
+      --slate-blue: #7FA6AE;        /* Azul grisáceo: fondos de sección suave y bordes */
+      --petrol: #1F5570;            /* Azul petróleo: títulos, enlaces y nombre */
+      --charcoal: #3A3F3C;          /* Gris carbón: texto principal */
+      --charcoal-muted: #5A625E;    /* Gris carbón suavizado para descripciones */
+      --card-bg: #FFFDF9;           /* Blanco cálido para el interior de las tarjetas */
     }
 
     * {
@@ -32,12 +31,12 @@
 
     body {
       background-color: var(--bg-color);
-      color: var(--text-main);
+      color: var(--charcoal);
       font-family: 'Inter', sans-serif;
       line-height: 1.55;
     }
 
-    /* COLUMNA LATERAL IZQUIERDA (UN TERCIO MÁS ESTRECHA: 220px) */
+    /* COLUMNA LATERAL IZQUIERDA FIJA (220PX, SIN SCROLL) */
     .sidebar {
       position: fixed;
       top: 0;
@@ -46,7 +45,7 @@
       height: 100vh;
       overflow: hidden;
       background-color: var(--sidebar-bg);
-      border-right: 1px solid var(--border);
+      border-right: 1px solid rgba(127, 166, 174, 0.45);
       padding: 2rem 1.4rem;
       display: flex;
       flex-direction: column;
@@ -62,8 +61,8 @@
       margin-bottom: 1rem;
       border-radius: 50%;
       overflow: hidden;
-      background-color: var(--surface-soft);
-      box-shadow: 0 4px 12px rgba(47, 62, 78, 0.08);
+      background-color: var(--sand);
+      box-shadow: 0 4px 12px rgba(58, 63, 60, 0.1);
       flex-shrink: 0;
     }
 
@@ -74,353 +73,10 @@
       display: block;
     }
 
-    /* NOMBRE CON TIPOGRAFÍA ORIGINAL Y PUESTO */
+    /* NOMBRE EN AZUL PETRÓLEO Y PUESTO EN AZUL GRISÁCEO */
     .sidebar h1 {
       font-family: 'Fraunces', serif;
       font-size: 1.45rem;
       font-weight: 600;
       line-height: 1.15;
-      color: var(--text-main);
-      margin-bottom: 0.3rem;
-      letter-spacing: -0.3px;
-    }
-
-    .job-title {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: rgba(58, 82, 106, 0.68); /* Azul grisáceo con ligera transparencia */
-      margin-bottom: 1rem;
-    }
-
-    /* UBICACIÓN Y ESTUDIOS ALINEADOS A LA IZQUIERDA */
-    .education-box {
-      font-size: 0.81rem;
-      color: var(--text-main);
-      line-height: 1.45;
-    }
-
-    .education-box .city {
-      display: block;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.2rem;
-    }
-
-    /* SEPARADORES */
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      width: 100%;
-      margin: 1.1rem 0;
-    }
-
-    /* ESTADO DE COMISIONES ALINEADO A LA IZQUIERDA */
-    .commission-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.38rem 0.75rem;
-      border-radius: 16px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .commission-status .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* Estilo cuando están ABIERTAS */
-    .commission-status.open {
-      background-color: rgba(31, 138, 138, 0.12);
-      color: #166B6B;
-      border: 1px solid rgba(31, 138, 138, 0.28);
-    }
-
-    .commission-status.open .dot {
-      background-color: #1F8A8A;
-    }
-
-    /* Estilo cuando están CERRADAS */
-    .commission-status.closed {
-      background-color: rgba(184, 74, 57, 0.12);
-      color: #8F3527;
-      border: 1px solid rgba(184, 74, 57, 0.28);
-    }
-
-    .commission-status.closed .dot {
-      background-color: #B84A39;
-    }
-
-    /* CURRÍCULUM Y EMAIL ALINEADOS A LA IZQUIERDA */
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.65rem;
-      width: 100%;
-    }
-
-    .cv-link {
-      display: inline-block;
-      padding: 0.42rem 0.95rem;
-      background-color: var(--accent);
-      color: #FFFDF9;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border-radius: 6px;
-      border-bottom: 2px solid var(--accent-warm);
-      transition: opacity 0.2s;
-    }
-
-    .cv-link:hover {
-      opacity: 0.9;
-    }
-
-    .email-link {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-main);
-      text-decoration: none;
-      border-bottom: 1.5px solid var(--accent-warm);
-      padding-bottom: 1px;
-      word-break: break-all;
-    }
-
-    .email-link:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* COLUMNA DERECHA: GALERÍA DE OBRAS */
-    .main-content {
-      margin-left: 220px; /* Ajustado al nuevo ancho de 220px */
-      padding: 3rem 3rem 5rem;
-      max-width: 1120px;
-    }
-
-    .content-header {
-      margin-bottom: 2rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .content-header h2 {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .content-header span {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-    }
-
-    .card.featured {
-      grid-column: 1 / -1;
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(47, 62, 78, 0.08);
-    }
-
-    .media-wrapper {
-      width: 100%;
-      background-color: var(--surface-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .media-wrapper img,
-    .media-wrapper video {
-      width: 100%;
-      height: auto;
-      max-height: 520px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .sketch-frame {
-      padding: 1.5rem;
-      background-color: var(--surface-soft);
-    }
-
-    .sketch-frame img {
-      border-radius: 4px;
-      box-shadow: 0 6px 18px rgba(47, 62, 78, 0.1);
-      object-fit: contain;
-    }
-
-    .card-info {
-      padding: 1.4rem;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 600;
-      color: var(--accent);
-      background-color: rgba(31, 138, 138, 0.1);
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      margin-bottom: 0.55rem;
-    }
-
-    .card.featured .tag {
-      color: #8F5312;
-      background-color: rgba(232, 160, 76, 0.22);
-    }
-
-    .card-info h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.35rem;
-      color: var(--text-main);
-    }
-
-    .card-info p {
-      color: var(--text-muted);
-      font-size: 0.93rem;
-    }
-
-    /* ADAPTACIÓN A MÓVIL Y PANTALLAS PEQUEÑAS */
-    @media (max-width: 850px) {
-      .sidebar {
-        position: static;
-        width: 100%;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 2rem 1.5rem;
-      }
-
-      .main-content {
-        margin-left: 0;
-        padding: 2rem 1.5rem 4rem;
-      }
-
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- COLUMNA LATERAL IZQUIERDA FIJA -->
-  <aside class="sidebar">
-
-    <!-- 1. FOTO CIRCULAR SIN BORDE DE COLOR -->
-    <div class="avatar-wrapper">
-      <img src="assets/perfil.jpg" alt="Foto de perfil">
-    </div>
-
-    <!-- 2. NOMBRE Y PUESTO -->
-    <h1>Tu Nombre</h1>
-    <p class="job-title">Artista 3D &amp; Ilustrador</p>
-
-    <!-- 3. UBICACIÓN Y TITULACIÓN -->
-    <div class="education-box">
-      <span class="city">Málaga</span>
-      Técnico superior de animaciones 3D, videojuegos y entornos interactivos.
-    </div>
-
-    <!-- 4. SEPARACIÓN -->
-    <hr class="divider">
-
-    <!-- 5. COMISIONES (PARA CAMBIAR A CERRADAS: cambia "open" por "closed" y el texto) -->
-    <div class="commission-status open">
-      <span class="dot"></span>
-      <span>Comisiones abiertas</span>
-    </div>
-
-    <!-- 6. SEPARACIÓN -->
-    <hr class="divider">
-
-    <!-- 7. CURRÍCULUM E EMAIL -->
-    <div class="contact-links">
-      <a href="assets/curriculum.pdf" target="_blank" class="cv-link">Ver Currículum</a>
-      <a href="mailto:tuemail@ejemplo.com" class="email-link">tuemail@ejemplo.com</a>
-    </div>
-
-  </aside>
-
-  <!-- COLUMNA DERECHA (GALERÍA DE TRABAJOS) -->
-  <main class="main-content">
-    <div class="content-header">
-      <h2>Obras Seleccionadas</h2>
-      <span>3D · Animación · Ilustración 2D</span>
-    </div>
-
-    <div class="gallery">
-
-      <!-- PIEZA 1: ANIMACIÓN NAVIDEÑA -->
-      <article class="card featured">
-        <div class="media-wrapper">
-          <video autoplay loop muted playsinline poster="assets/miniatura-navidad.jpg">
-            <source src="assets/navidad.mp4" type="video/mp4">
-            Tu navegador no soporta vídeos HTML5.
-          </video>
-        </div>
-        <div class="card-info">
-          <span class="tag">Animación 3D</span>
-          <h3>Escena Navideña</h3>
-          <p>Estudio de iluminación tenue, atmósfera cálida y animación de cámara.</p>
-        </div>
-      </article>
-
-      <!-- PIEZA 2: ROBOT GRIS -->
-      <article class="card">
-        <div class="media-wrapper">
-          <img src="assets/robot.jpg" alt="Modelo 3D de robot gris">
-        </div>
-        <div class="card-info">
-          <span class="tag">Modelado 3D</span>
-          <h3>Unidad Robótica</h3>
-          <p>Modelado hard-surface y estudio de materiales metálicos en tonos neutros.</p>
-        </div>
-      </article>
-
-      <!-- PIEZA 3: ILUSTRACIÓN A LÁPIZ -->
-      <article class="card">
-        <div class="media-wrapper sketch-frame">
-          <img src="assets/dibujo-lapiz.jpg" alt="Ilustración a lápiz sobre papel">
-        </div>
-        <div class="card-info">
-          <span class="tag">Ilustración 2D</span>
-          <h3>Estudio a Lápiz</h3>
-          <p>Boceto tradicional en grafito sobre papel, enfocado en luz, sombra y anatomía.</p>
-        </div>
-      </article>
-
-    </div>
-  </main>
-
-</body>
-</html>
+      color: var(--petrol);
