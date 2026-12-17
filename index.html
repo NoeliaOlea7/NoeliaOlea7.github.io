@@ -231,6 +231,57 @@
       transform: scale(1.03);
     }
 
+    /* Etiqueta discreta (2 vistas / Vídeo) */
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 32, 0.65);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Icono sutil de play en vídeos */
+    .play-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(15, 23, 32, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .play-indicator::after {
+      content: '';
+      display: block;
+      margin-left: 3px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 9px 0 9px 15px;
+      border-color: transparent transparent transparent #ffffff;
+    }
+
+    .card:hover .play-indicator {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(15, 23, 32, 0.75);
+    }
+
     /* Degradado inferior al pasar el ratón */
     .card-overlay {
       position: absolute;
@@ -276,7 +327,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 32, 0.9);
+      background: rgba(15, 23, 32, 0.92);
       z-index: 1000;
       align-items: center;
       justify-content: center;
@@ -297,14 +348,90 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      position: relative;
     }
 
-    .lightbox-content img {
-      max-width: 100%;
-      max-height: 78vh;
+    .lightbox-media-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content img,
+    .lightbox-content video {
+      max-width: 86vw;
+      max-height: 74vh;
       object-fit: contain;
       border-radius: 2px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      background: #000000;
+    }
+
+    /* Pestañas (Render final / Assets) */
+    .lightbox-tabs {
+      display: none;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-tabs.visible {
+      display: flex;
+    }
+
+    .lightbox-tab {
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lightbox-tab.active,
+    .lightbox-tab:hover {
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    /* Flechas de navegación */
+    .lightbox-arrow {
+      display: none;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      z-index: 1001;
+    }
+
+    .lightbox-arrow.visible {
+      display: flex;
+    }
+
+    .lightbox-arrow:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
     }
 
     .lightbox-caption {
@@ -337,6 +464,7 @@
       cursor: pointer;
       opacity: 0.8;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1002;
     }
 
     .lightbox-close:hover {
@@ -378,6 +506,12 @@
         grid-template-columns: 1fr;
         gap: 10px;
         padding: 10px 0 0;
+      }
+
+      .lightbox-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
       }
     }
   </style>
@@ -423,7 +557,7 @@
     <!-- Contenido principal -->
     <main class="content">
       <section class="hero">
-        <!-- Cuando tengas tu dibujo, cambia el src por "img/mi-ilustracion.png" -->
+        <!-- Cuando tengas tu dibujo principal, cambia el src por "img/cabecera.jpg" -->
         <img
           src="https://placehold.co/1600x700/f5f7fa/7a8694?text=Tu+Nombre+%C2%B7+Ilustraci%C3%B3n+principal"
           alt="Tu Nombre - Artista 2D/3D"
@@ -433,43 +567,79 @@
       </section>
 
       <section class="grid" id="work-grid">
+        <!-- Arriba izquierda: Proyecto 1 (Render final azul y gris) -->
         <article class="card" onclick="openLightbox(this)">
-          <img src="img/proyecto1.jpg" alt="Proyecto 1" />
+          <img src="https://placehold.co/800x600/cfe0ee/1e2d3b?text=Proyecto+1+%28Azul+%2F+Gris%29" alt="Proyecto 1" />
           <div class="card-overlay">
             <h4 class="card-title">Proyecto 1</h4>
-            <p class="card-category">Animación 3D, Entorno</p>
+            <p class="card-category">Entorno 3D · Render final</p>
           </div>
         </article>
-        <article class="card" onclick="openLightbox(this)">
-          <img src="https://placehold.co/800x600/f5e8e4/1e2d3b?text=Proyecto+2" alt="Proyecto 2" />
+
+        <!-- Arriba derecha: Proyecto 2 (Render final + Assets, tono cálido) -->
+        <article
+          class="card"
+          onclick="openLightbox(this)"
+          data-images="https://placehold.co/800x600/f2d2be/1e2d3b?text=Proyecto+2+%28Render+final%29, https://placehold.co/800x600/e5c0a8/1e2d3b?text=Proyecto+2+%28Assets%29"
+          data-labels="Render final, Assets"
+        >
+          <span class="card-badge">2 vistas</span>
+          <img src="https://placehold.co/800x600/f2d2be/1e2d3b?text=Proyecto+2+%28C%C3%A1lido%29" alt="Proyecto 2" />
           <div class="card-overlay">
             <h4 class="card-title">Proyecto 2</h4>
-            <p class="card-category">Ilustración 2D, Concept Art</p>
+            <p class="card-category">Modelado 3D · Render y assets</p>
           </div>
         </article>
-        <article class="card" onclick="openLightbox(this)">
-          <img src="https://placehold.co/800x600/e9c9be/1e2d3b?text=Proyecto+3" alt="Proyecto 3" />
+
+        <!-- Abajo izquierda: Proyecto 3 (Vídeo MP4, tono cálido / luz) -->
+        <!-- Cambia data-video por "img/proyecto3.mp4" y src por "img/proyecto3-portada.jpg" -->
+        <article
+          class="card"
+          onclick="openLightbox(this)"
+          data-video="img/proyecto3.mp4"
+        >
+          <span class="card-badge">Vídeo</span>
+          <span class="play-indicator" aria-hidden="true"></span>
+          <img src="https://placehold.co/800x600/f5e1c8/1e2d3b?text=Proyecto+3+%28V%C3%ADdeo+C%C3%A1lido%29" alt="Proyecto 3" />
           <div class="card-overlay">
             <h4 class="card-title">Proyecto 3</h4>
-            <p class="card-category">Modelado 3D, Videojuegos</p>
+            <p class="card-category">Animación 3D · Vídeo</p>
           </div>
         </article>
-        <article class="card" onclick="openLightbox(this)">
-          <img src="https://placehold.co/800x600/e6edf5/1e2d3b?text=Proyecto+4" alt="Proyecto 4" />
+
+        <!-- Abajo derecha: Proyecto 4 (Vídeo MP4, tono gris) -->
+        <!-- Cambia data-video por "img/proyecto4.mp4" y src por "img/proyecto4-portada.jpg" -->
+        <article
+          class="card"
+          onclick="openLightbox(this)"
+          data-video="img/proyecto4.mp4"
+        >
+          <span class="card-badge">Vídeo</span>
+          <span class="play-indicator" aria-hidden="true"></span>
+          <img src="https://placehold.co/800x600/d8dce2/1e2d3b?text=Proyecto+4+%28V%C3%ADdeo+Gris%29" alt="Proyecto 4" />
           <div class="card-overlay">
             <h4 class="card-title">Proyecto 4</h4>
-            <p class="card-category">Entorno Interactivo</p>
+            <p class="card-category">Animación 3D · Vídeo</p>
           </div>
         </article>
       </section>
     </main>
   </div>
 
-  <!-- Visor en pantalla completa -->
+  <!-- Visor en pantalla completa (Lightbox) -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <button class="lightbox-close" aria-label="Cerrar" onclick="closeLightbox()">&times;</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="Anterior" onclick="changeSlide(-1, event)">&#8249;</button>
+    <button class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="Siguiente" onclick="changeSlide(1, event)">&#8250;</button>
+
     <div class="lightbox-content">
-      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-tabs" id="lightbox-tabs"></div>
+
+      <div class="lightbox-media-wrapper">
+        <img id="lightbox-img" src="" alt="" />
+        <video id="lightbox-video" controls playsinline style="display: none;"></video>
+      </div>
+
       <div class="lightbox-caption">
         <h4 class="lightbox-title" id="lightbox-title"></h4>
         <p class="lightbox-category" id="lightbox-category"></p>
@@ -484,34 +654,118 @@
 
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
+    const lightboxTabs = document.getElementById('lightbox-tabs');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
     const lightboxTitle = document.getElementById('lightbox-title');
     const lightboxCategory = document.getElementById('lightbox-category');
+
+    let currentImages = [];
+    let currentLabels = [];
+    let currentIndex = 0;
 
     function openLightbox(card) {
       const img = card.querySelector('img');
       const title = card.querySelector('.card-title');
       const category = card.querySelector('.card-category');
+      const videoSrc = card.getAttribute('data-video');
+      const imagesAttr = card.getAttribute('data-images');
+      const labelsAttr = card.getAttribute('data-labels');
 
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
       lightboxTitle.textContent = title ? title.textContent : '';
       lightboxCategory.textContent = category ? category.textContent : '';
+
+      // Reset previo
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.style.display = 'none';
+      lightboxImg.style.display = 'none';
+      lightboxTabs.innerHTML = '';
+      lightboxTabs.classList.remove('visible');
+      lightboxPrev.classList.remove('visible');
+      lightboxNext.classList.remove('visible');
+
+      if (videoSrc) {
+        // Modo vídeo MP4
+        lightboxVideo.src = videoSrc;
+        lightboxVideo.poster = img ? img.src : '';
+        lightboxVideo.style.display = 'block';
+      } else if (imagesAttr) {
+        // Modo galería (ej: Render final + Assets)
+        currentImages = imagesAttr.split(',').map((s) => s.trim());
+        currentLabels = labelsAttr
+          ? labelsAttr.split(',').map((s) => s.trim())
+          : currentImages.map((_, i) => `Vista ${i + 1}`);
+        currentIndex = 0;
+
+        renderTabs();
+        showSlide(0);
+        lightboxImg.style.display = 'block';
+
+        if (currentImages.length > 1) {
+          lightboxTabs.classList.add('visible');
+          lightboxPrev.classList.add('visible');
+          lightboxNext.classList.add('visible');
+        }
+      } else {
+        // Modo imagen única
+        currentImages = [img.src];
+        currentLabels = [];
+        currentIndex = 0;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxImg.style.display = 'block';
+      }
 
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
 
+    function renderTabs() {
+      lightboxTabs.innerHTML = '';
+      currentLabels.forEach((label, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'lightbox-tab' + (index === currentIndex ? ' active' : '');
+        btn.textContent = label;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          showSlide(index);
+        };
+        lightboxTabs.appendChild(btn);
+      });
+    }
+
+    function showSlide(index) {
+      currentIndex = (index + currentImages.length) % currentImages.length;
+      lightboxImg.src = currentImages[currentIndex];
+      const buttons = lightboxTabs.querySelectorAll('.lightbox-tab');
+      buttons.forEach((btn, i) => {
+        btn.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function changeSlide(direction, event) {
+      if (event) event.stopPropagation();
+      if (currentImages.length > 1) {
+        showSlide(currentIndex + direction);
+      }
+    }
+
     function closeLightbox(event) {
       if (!event || event.target === lightbox) {
         lightbox.classList.remove('open');
+        lightboxVideo.pause();
+        lightboxVideo.currentTime = 0;
         document.body.style.overflow = '';
       }
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-        closeLightbox();
-      }
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight' && currentImages.length > 1) changeSlide(1);
+      if (e.key === 'ArrowLeft' && currentImages.length > 1) changeSlide(-1);
     });
   </script>
 </body>
