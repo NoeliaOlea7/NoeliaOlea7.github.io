@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rose van der Ende — Portfolio</title>
+  <title>Tu Nombre — Artista 2D/3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -83,11 +83,20 @@
 
     .brand {
       font-family: 'Lora', serif;
-      font-size: 1.15rem;
+      font-size: 1.3rem;
       font-weight: 600;
       color: var(--text-main);
       text-decoration: none;
       display: block;
+    }
+
+    .brand-subtitle {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.92rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
     .desktop-brand {
@@ -105,47 +114,52 @@
       margin-bottom: 14px;
     }
 
-    .nav-group ul {
-      list-style: none;
-    }
-
-    .nav-group li {
-      margin-bottom: 8px;
-    }
-
-    .nav-group a {
-      font-size: 0.82rem;
+    /* Sección Perfil */
+    .role-title {
+      font-size: 0.85rem;
+      font-weight: 400;
       color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s ease;
+      line-height: 1.55;
     }
 
-    .nav-group a:hover {
-      color: var(--text-main);
+    .role-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 18px;
     }
 
-    .socials {
+    .role-location svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Sección Contacto (píldoras verticales) */
+    .contact-links {
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 10px;
     }
 
-    .socials a {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+    .contact-links a {
       background: var(--bg-icon);
       color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-decoration: none;
-      transition: background 0.2s ease;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .socials a:hover {
+    .contact-links a:hover {
       background: #dde3ec;
+      transform: translateY(-1px);
     }
 
     /* Área de contenido */
@@ -154,31 +168,42 @@
       flex: 1;
     }
 
-    /* Hero / Presentación */
+    /* Hero / Ilustración a ancho completo */
     .hero {
       background: var(--bg-hero);
-      padding: 110px 48px 80px;
-      text-align: center;
+      position: relative;
+      width: 100%;
+      height: 440px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .intro {
-      font-family: 'Lora', serif;
-      font-size: 1.55rem;
-      line-height: 1.55;
-      color: var(--text-main);
-      max-width: 720px;
-      margin: 0 auto 32px;
+    .hero-artwork {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .scroll-hint {
-      font-size: 0.85rem;
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.82rem;
       color: var(--text-muted);
       text-decoration: none;
-      transition: color 0.2s ease;
+      background: rgba(245, 247, 250, 0.85);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
     }
 
     .scroll-hint:hover {
       color: var(--text-main);
+      background: rgba(245, 247, 250, 1);
     }
 
     /* Cuadrícula de proyectos */
@@ -235,11 +260,7 @@
       }
 
       .hero {
-        padding: 56px 24px 48px;
-      }
-
-      .intro {
-        font-size: 1.15rem;
+        height: 280px;
       }
 
       .grid {
@@ -254,7 +275,10 @@
 
   <!-- Barra superior solo para móvil -->
   <header class="mobile-header">
-    <a href="#" class="brand">Rose van der Ende</a>
+    <div>
+      <a href="#" class="brand">Tu Nombre</a>
+      <p class="brand-subtitle">Artista 2D/3D</p>
+    </div>
     <button class="menu-toggle" aria-label="Abrir menú" onclick="toggleMenu()">
       <span></span>
       <span></span>
@@ -265,28 +289,28 @@
   <div class="layout">
     <!-- Barra lateral fija -->
     <aside class="sidebar" id="sidebar">
-      <a href="#" class="brand desktop-brand">Rose van der Ende</a>
-
-      <nav class="nav-group">
-        <h3>Work</h3>
-        <ul>
-          <li><a href="#proyecto-1">Kleur &amp; Theorie - Book Design</a></li>
-          <li><a href="#proyecto-2">Logos &amp; Marks - Logofolio</a></li>
-          <li><a href="#proyecto-3">The Merry Moore - Branding</a></li>
-          <li><a href="#proyecto-4">Aliza Levi Interiors - Branding</a></li>
-          <li><a href="#proyecto-5">Masterly - The Dutch in Milano</a></li>
-          <li><a href="#proyecto-6">Louie Coffee - Branding</a></li>
-          <li><a href="#proyecto-7">Dogwood - Branding</a></li>
-          <li><a href="#proyecto-8">Loavies Newsletter Design</a></li>
-        </ul>
-      </nav>
+      <div class="desktop-brand">
+        <a href="#" class="brand">Tu Nombre</a>
+        <p class="brand-subtitle">Artista 2D/3D</p>
+      </div>
 
       <div class="nav-group">
-        <h3>Contact</h3>
-        <div class="socials">
-          <a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
-          <a href="#" aria-label="Facebook" title="Facebook">f</a>
-          <a href="#" aria-label="Instagram" title="Instagram">ig</a>
+        <h3>Perfil</h3>
+        <p class="role-title">Técnico de animaciones 3D, juegos y entornos interactivos.</p>
+        <p class="role-location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Málaga
+        </p>
+      </div>
+
+      <div class="nav-group">
+        <h3>Contacto</h3>
+        <div class="contact-links">
+          <a href="cv.pdf" target="_blank" aria-label="Currículum">Currículum</a>
+          <a href="mailto:tuemail@ejemplo.com" aria-label="Correo electrónico">Correo electrónico</a>
         </div>
       </div>
     </aside>
@@ -294,27 +318,27 @@
     <!-- Contenido principal -->
     <main class="content">
       <section class="hero">
-        <p class="intro">
-          My name is Rose van der Ende and I'm a passionate graphic designer.
-          Within my designs I value simplicity, symmetry and detail. Whether
-          I'm designing books, branding, packaging or websites I always strive
-          for beauty and balance.
-        </p>
-        <a href="#work-grid" class="scroll-hint">Scroll down to see my work</a>
+        <!-- Cuando tengas tu dibujo, cambia el src por "img/mi-ilustracion.png" -->
+        <img
+          src="https://placehold.co/1600x700/f5f7fa/7a8694?text=Tu+Nombre+%C2%B7+Ilustraci%C3%B3n+principal"
+          alt="Tu Nombre - Artista 2D/3D"
+          class="hero-artwork"
+        />
+        <a href="#work-grid" class="scroll-hint">Desliza para ver mi trabajo</a>
       </section>
 
       <section class="grid" id="work-grid">
-        <article class="card" id="proyecto-1">
-          <img src="https://placehold.co/800x600/f7e1e6/1e2d3b?text=Kleur+%26+Theorie" alt="Kleur & Theorie - Book Design" />
+        <article class="card">
+          <img src="https://placehold.co/800x600/f7e1e6/1e2d3b?text=Proyecto+1" alt="Proyecto 1" />
         </article>
-        <article class="card" id="proyecto-2">
-          <img src="https://placehold.co/800x600/f5e8e4/1e2d3b?text=LOGOS+%26+MARKS" alt="Logos & Marks - Logofolio" />
+        <article class="card">
+          <img src="https://placehold.co/800x600/f5e8e4/1e2d3b?text=Proyecto+2" alt="Proyecto 2" />
         </article>
-        <article class="card" id="proyecto-3">
-          <img src="https://placehold.co/800x600/e9c9be/1e2d3b?text=The+Merry+Moore" alt="The Merry Moore - Branding" />
+        <article class="card">
+          <img src="https://placehold.co/800x600/e9c9be/1e2d3b?text=Proyecto+3" alt="Proyecto 3" />
         </article>
-        <article class="card" id="proyecto-4">
-          <img src="https://placehold.co/800x600/e6edf5/1e2d3b?text=Aliza+Levi+Interiors" alt="Aliza Levi Interiors - Branding" />
+        <article class="card">
+          <img src="https://placehold.co/800x600/e6edf5/1e2d3b?text=Proyecto+4" alt="Proyecto 4" />
         </article>
       </section>
     </main>
