@@ -231,21 +231,29 @@
       transform: scale(1.03);
     }
 
-    /* Etiqueta discreta (2 vistas / Vídeo) */
+    /* Etiqueta discreta (2 vistas / Vídeo) - oculta hasta hacer hover */
     .card-badge {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       background: rgba(15, 23, 32, 0.65);
       color: #ffffff;
-      font-size: 0.7rem;
+      font-size: 0.62rem;        /* Más pequeña */
       font-weight: 700;
-      letter-spacing: 0.02em;
-      padding: 4px 10px;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;          /* Más compacta */
       border-radius: 999px;
       backdrop-filter: blur(4px);
       z-index: 2;
       pointer-events: none;
+      opacity: 0;                /* Oculta por defecto */
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover .card-badge {
+      opacity: 1;                /* Aparece al pasar el ratón */
+      transform: translateY(0);
     }
 
     /* Icono sutil de play en vídeos */
@@ -556,7 +564,7 @@
         <h3>Contacto</h3>
         <div class="contact-links">
           <a href="cv.pdf" target="_blank" aria-label="Currículum">Currículum</a>
-          <a href="mailto:tuemail@ejemplo.com" aria-label="Correo electrónico">Correo electrónico</a>
+          <a href="mailto:tuemail@ejemplo.com" aria-label="noeliaolearj@gmail.com">Correo electrónico</a>
         </div>
       </div>
     </aside>
