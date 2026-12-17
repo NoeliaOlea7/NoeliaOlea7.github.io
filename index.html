@@ -191,3 +191,139 @@
     }
 
     .card {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-hero);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Versión móvil */
+    @media (max-width: 820px) {
+      .mobile-header {
+        display: flex;
+      }
+
+      .desktop-brand {
+        display: none;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        z-index: 99;
+        padding-top: 84px;
+        box-shadow: 4px 0 18px rgba(0, 0, 0, 0.08);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .content {
+        margin-left: 0;
+      }
+
+      .hero {
+        padding: 56px 24px 48px;
+      }
+
+      .intro {
+        font-size: 1.15rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior solo para móvil -->
+  <header class="mobile-header">
+    <a href="#" class="brand">Rose van der Ende</a>
+    <button class="menu-toggle" aria-label="Abrir menú" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <!-- Barra lateral fija -->
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="brand desktop-brand">Rose van der Ende</a>
+
+      <nav class="nav-group">
+        <h3>Work</h3>
+        <ul>
+          <li><a href="#proyecto-1">Kleur &amp; Theorie - Book Design</a></li>
+          <li><a href="#proyecto-2">Logos &amp; Marks - Logofolio</a></li>
+          <li><a href="#proyecto-3">The Merry Moore - Branding</a></li>
+          <li><a href="#proyecto-4">Aliza Levi Interiors - Branding</a></li>
+          <li><a href="#proyecto-5">Masterly - The Dutch in Milano</a></li>
+          <li><a href="#proyecto-6">Louie Coffee - Branding</a></li>
+          <li><a href="#proyecto-7">Dogwood - Branding</a></li>
+          <li><a href="#proyecto-8">Loavies Newsletter Design</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-group">
+        <h3>Contact</h3>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
+          <a href="#" aria-label="Facebook" title="Facebook">f</a>
+          <a href="#" aria-label="Instagram" title="Instagram">ig</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="content">
+      <section class="hero">
+        <p class="intro">
+          My name is Rose van der Ende and I'm a passionate graphic designer.
+          Within my designs I value simplicity, symmetry and detail. Whether
+          I'm designing books, branding, packaging or websites I always strive
+          for beauty and balance.
+        </p>
+        <a href="#work-grid" class="scroll-hint">Scroll down to see my work</a>
+      </section>
+
+      <section class="grid" id="work-grid">
+        <article class="card" id="proyecto-1">
+          <img src="https://placehold.co/800x600/f7e1e6/1e2d3b?text=Kleur+%26+Theorie" alt="Kleur & Theorie - Book Design" />
+        </article>
+        <article class="card" id="proyecto-2">
+          <img src="https://placehold.co/800x600/f5e8e4/1e2d3b?text=LOGOS+%26+MARKS" alt="Logos & Marks - Logofolio" />
+        </article>
+        <article class="card" id="proyecto-3">
+          <img src="https://placehold.co/800x600/e9c9be/1e2d3b?text=The+Merry+Moore" alt="The Merry Moore - Branding" />
+        </article>
+        <article class="card" id="proyecto-4">
+          <img src="https://placehold.co/800x600/e6edf5/1e2d3b?text=Aliza+Levi+Interiors" alt="Aliza Levi Interiors - Branding" />
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
