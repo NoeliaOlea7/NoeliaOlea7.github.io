@@ -489,7 +489,7 @@
       }
     }
 
-    /* Versión móvil: cabecera centrada, separador fino y botones con aire */
+    /* Versión móvil: cabecera centrada, línea corta y portada más alta */
     @media (max-width: 820px) {
       .mobile-header {
         display: none;
@@ -498,8 +498,18 @@
       .desktop-brand {
         display: block;
         margin-bottom: 14px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid #e2e7ee; /* Línea divisoria entre Artista 2D/3D y Técnico */
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      /* Línea divisoria corta y centrada */
+      .desktop-brand::after {
+        content: '';
+        display: block;
+        width: 48px;
+        height: 1px;
+        background: #d5dce4;
+        margin: 14px auto 0;
       }
 
       .layout {
@@ -526,7 +536,7 @@
       }
 
       .nav-group {
-        margin-bottom: 20px; /* Más separación entre el texto y los botones */
+        margin-bottom: 20px;
       }
 
       .nav-group h3 {
@@ -559,7 +569,11 @@
       }
 
       .hero {
-        height: 200px;
+        height: 280px; /* Más alta para diferenciarse de las tarjetas 16:9 */
+      }
+
+      .scroll-hint {
+        display: none; /* Oculto en móvil para evitar ruido visual */
       }
 
       .grid {
