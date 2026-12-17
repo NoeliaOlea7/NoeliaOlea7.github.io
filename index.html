@@ -219,7 +219,8 @@
       cursor: pointer;
     }
 
-    .card img {
+    .card img,
+    .card video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -227,7 +228,8 @@
       transition: transform 0.35s ease;
     }
 
-    .card:hover img {
+    .card:hover img,
+    .card:hover video {
       transform: scale(1.03);
     }
 
@@ -238,21 +240,21 @@
       right: 10px;
       background: rgba(15, 23, 32, 0.65);
       color: #ffffff;
-      font-size: 0.62rem;        /* Más pequeña */
+      font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      padding: 3px 8px;          /* Más compacta */
+      padding: 3px 8px;
       border-radius: 999px;
       backdrop-filter: blur(4px);
       z-index: 2;
       pointer-events: none;
-      opacity: 0;                /* Oculta por defecto */
+      opacity: 0;
       transform: translateY(-4px);
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
     .card:hover .card-badge {
-      opacity: 1;                /* Aparece al pasar el ratón */
+      opacity: 1;
       transform: translateY(0);
     }
 
@@ -564,7 +566,7 @@
         <h3>Contacto</h3>
         <div class="contact-links">
           <a href="cv.pdf" target="_blank" aria-label="Currículum">Currículum</a>
-          <a href="mailto:tuemail@ejemplo.com" aria-label="noeliaolearj@gmail.com">Correo electrónico</a>
+          <a href="mailto:noeliaolearj@gmail.com" aria-label="Correo electrónico">Correo electrónico</a>
         </div>
       </div>
     </aside>
@@ -574,8 +576,8 @@
       <section class="hero">
         <!-- Cuando tengas tu dibujo principal, cambia el src por "img/cabecera.jpg" -->
         <img
-          src="https://placehold.co/1600x700/f5f7fa/7a8694?text=Tu+Nombre+%C2%B7+Ilustraci%C3%B3n+principal"
-          alt="Tu Nombre - Artista 2D/3D"
+          src="https://placehold.co/1600x700/f5f7fa/7a8694?text=Noelia+Olea+Arjona+%C2%B7+Ilustraci%C3%B3n+principal"
+          alt="Noelia Olea Arjona - Artista 2D/3D"
           class="hero-artwork"
         />
         <a href="#work-grid" class="scroll-hint">Desliza para ver mi trabajo</a>
@@ -585,7 +587,7 @@
         <!-- FILA 1: Renders y Digital -->
         <!-- 1. Proyecto 1 (Render final azul y gris) -->
         <article class="card" onclick="openLightbox(this)">
-          <img src="img/robot.png"="Proyecto 1" />
+          <img src="img/robot.png" alt="Proyecto 1" />
           <div class="card-overlay">
             <h4 class="card-title">Proyecto 1</h4>
             <p class="card-category">Entorno 3D · Render final</p>
@@ -596,7 +598,7 @@
         <article
           class="card"
           onclick="openLightbox(this)"
-          data-images="img/habitacionmagica.png, "
+          data-images="img/habitacionmagica.png"
           data-labels="Render, Assets"
         >
           <span class="card-badge">2 vistas</span>
@@ -617,8 +619,7 @@
         </article>
 
         <!-- FILA 2: Vídeos y Tradicional -->
-        <!-- 4. Proyecto 3 (Vídeo MP4, tono cálido / luz) -->
-        <!-- Cambia data-video por "img/proyecto3.mp4" y src por "img/proyecto3-portada.jpg" -->
+        <!-- 4. Proyecto 3 (Vídeo MP4 usando el segundo 2 como portada) -->
         <article
           class="card"
           onclick="openLightbox(this)"
@@ -626,7 +627,7 @@
         >
           <span class="card-badge">Vídeo</span>
           <span class="play-indicator" aria-hidden="true"></span>
-          <img src="img/navidadmagica.mp4" alt="Proyecto 3" />
+          <video src="img/navidadmagica.mp4#t=2" preload="metadata" muted playsinline></video>
           <div class="card-overlay">
             <h4 class="card-title">Proyecto 3</h4>
             <p class="card-category">Animación 3D · Vídeo</p>
@@ -634,7 +635,7 @@
         </article>
 
         <!-- 5. Proyecto 4 (Vídeo MP4, tono gris) -->
-        <!-- Cambia data-video por "img/proyecto4.mp4" y src por "img/proyecto4-portada.jpg" -->
+        <!-- Cuando tengas tu archivo, sustituye la línea de <img> por <video src="img/proyecto4.mp4#t=2" preload="metadata" muted playsinline></video> -->
         <article
           class="card"
           onclick="openLightbox(this)"
