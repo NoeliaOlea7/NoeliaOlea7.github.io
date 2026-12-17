@@ -202,10 +202,10 @@
       background: rgba(245, 247, 250, 1);
     }
 
-    /* Cuadrícula de proyectos */
+    /* Cuadrícula de proyectos (3 columnas x 2 filas) */
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       padding: 12px 0 0;
       background: #ffffff;
@@ -309,7 +309,7 @@
 
     .card-title {
       font-family: 'Lora', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 500;
       line-height: 1.25;
       margin-bottom: 4px;
@@ -317,7 +317,7 @@
 
     .card-category {
       font-family: 'Lato', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.88);
     }
@@ -472,6 +472,13 @@
       transform: scale(1.1);
     }
 
+    /* Pantallas medianas / Tablets */
+    @media (max-width: 1100px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     /* Versión móvil */
     @media (max-width: 820px) {
       .mobile-header {
@@ -567,7 +574,8 @@
       </section>
 
       <section class="grid" id="work-grid">
-        <!-- Arriba izquierda: Proyecto 1 (Render final azul y gris) -->
+        <!-- FILA 1: Renders y Digital -->
+        <!-- 1. Proyecto 1 (Render final azul y gris) -->
         <article class="card" onclick="openLightbox(this)">
           <img src="https://placehold.co/800x600/cfe0ee/1e2d3b?text=Proyecto+1+%28Azul+%2F+Gris%29" alt="Proyecto 1" />
           <div class="card-overlay">
@@ -576,7 +584,7 @@
           </div>
         </article>
 
-        <!-- Arriba derecha: Proyecto 2 (Render final + Assets, tono cálido) -->
+        <!-- 2. Proyecto 2 (Render final + Assets, tono cálido) -->
         <article
           class="card"
           onclick="openLightbox(this)"
@@ -591,7 +599,17 @@
           </div>
         </article>
 
-        <!-- Abajo izquierda: Proyecto 3 (Vídeo MP4, tono cálido / luz) -->
+        <!-- 3. Proyecto 5 (Ilustración 2D Digital) -->
+        <article class="card" onclick="openLightbox(this)">
+          <img src="https://placehold.co/800x600/e3dcf2/1e2d3b?text=Ilustraci%C3%B3n+Digital" alt="Ilustración digital" />
+          <div class="card-overlay">
+            <h4 class="card-title">Ilustración Digital</h4>
+            <p class="card-category">Ilustración 2D · Digital</p>
+          </div>
+        </article>
+
+        <!-- FILA 2: Vídeos y Tradicional -->
+        <!-- 4. Proyecto 3 (Vídeo MP4, tono cálido / luz) -->
         <!-- Cambia data-video por "img/proyecto3.mp4" y src por "img/proyecto3-portada.jpg" -->
         <article
           class="card"
@@ -607,7 +625,7 @@
           </div>
         </article>
 
-        <!-- Abajo derecha: Proyecto 4 (Vídeo MP4, tono gris) -->
+        <!-- 5. Proyecto 4 (Vídeo MP4, tono gris) -->
         <!-- Cambia data-video por "img/proyecto4.mp4" y src por "img/proyecto4-portada.jpg" -->
         <article
           class="card"
@@ -620,6 +638,15 @@
           <div class="card-overlay">
             <h4 class="card-title">Proyecto 4</h4>
             <p class="card-category">Animación 3D · Vídeo</p>
+          </div>
+        </article>
+
+        <!-- 6. Proyecto 6 (Ilustración 2D a lápiz / tradicional) -->
+        <article class="card" onclick="openLightbox(this)">
+          <img src="https://placehold.co/800x600/eae6e1/1e2d3b?text=Ilustraci%C3%B3n+a+L%C3%A1piz" alt="Ilustración a lápiz" />
+          <div class="card-overlay">
+            <h4 class="card-title">Ilustración a Lápiz</h4>
+            <p class="card-category">Ilustración 2D · Lápiz y grafito</p>
           </div>
         </article>
       </section>
