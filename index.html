@@ -130,7 +130,8 @@
       font-size: 0.85rem;
       font-weight: 400;
       color: var(--text-muted);
-      margin-top: 12px;
+      line-height: 1.55;
+      margin-top: 6px;
     }
 
     /* Sección Contacto (píldoras verticales) */
@@ -138,16 +139,16 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 10px;
+      gap: 16px;
     }
 
     .contact-links a {
       background: var(--bg-icon);
       color: var(--text-main);
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-decoration: none;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       transition: background 0.2s ease, transform 0.2s ease;
     }
@@ -211,9 +212,11 @@
     }
 
     .card {
+      position: relative;
       overflow: hidden;
       aspect-ratio: 4 / 3;
       background: var(--bg-hero);
+      cursor: pointer;
     }
 
     .card img {
@@ -226,6 +229,46 @@
 
     .card:hover img {
       transform: scale(1.03);
+    }
+
+    /* Degradado inferior al pasar el ratón */
+    .card-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 48px 20px 20px;
+      background: linear-gradient(
+        to top,
+        rgba(15, 23, 32, 0.82) 0%,
+        rgba(15, 23, 32, 0.45) 55%,
+        rgba(15, 23, 32, 0) 100%
+      );
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover .card-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-title {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .card-category {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
     }
 
     /* Versión móvil */
@@ -319,15 +362,31 @@
       <section class="grid" id="work-grid">
         <article class="card">
           <img src="https://placehold.co/800x600/f7e1e6/1e2d3b?text=Proyecto+1" alt="Proyecto 1" />
+          <div class="card-overlay">
+            <h4 class="card-title">Proyecto 1</h4>
+            <p class="card-category">Animación 3D, Entorno</p>
+          </div>
         </article>
         <article class="card">
           <img src="https://placehold.co/800x600/f5e8e4/1e2d3b?text=Proyecto+2" alt="Proyecto 2" />
+          <div class="card-overlay">
+            <h4 class="card-title">Proyecto 2</h4>
+            <p class="card-category">Ilustración 2D, Concept Art</p>
+          </div>
         </article>
         <article class="card">
           <img src="https://placehold.co/800x600/e9c9be/1e2d3b?text=Proyecto+3" alt="Proyecto 3" />
+          <div class="card-overlay">
+            <h4 class="card-title">Proyecto 3</h4>
+            <p class="card-category">Modelado 3D, Videojuegos</p>
+          </div>
         </article>
         <article class="card">
           <img src="https://placehold.co/800x600/e6edf5/1e2d3b?text=Proyecto+4" alt="Proyecto 4" />
+          <div class="card-overlay">
+            <h4 class="card-title">Proyecto 4</h4>
+            <p class="card-category">Entorno Interactivo</p>
+          </div>
         </article>
       </section>
     </main>
