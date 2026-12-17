@@ -1,113 +1,193 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOELIA OLEA ARJONA · Artista 2D/3D</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,500;1,500&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#F7F2EA;color:#24345C;font:400 1.05rem/1.6 "EB Garamond",serif}
-h3{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rose van der Ende — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sidebar: #ffffff;
+      --bg-hero: #f5f7fa;
+      --bg-icon: #eef1f5;
+      --text-main: #1e2d3b;
+      --text-muted: #7a8694;
+      --sidebar-width: 260px;
+    }
 
-/* Columna izquierda */
-.lateral{position:fixed;top:0;bottom:0;left:0;width:300px;overflow:hidden;padding:4vh 1.75rem;background:#FCFAF6;border-right:1px solid #24345C1f;text-align:center}
-.foto{display:block;width:min(160px,22vh);height:min(160px,22vh);margin:0 auto 2vh;border-radius:50%;object-fit:cover;background:#EDE6DA}
-.lateral h2{font-family:Inter,sans-serif;font-weight:500;font-size:1.5rem;line-height:1.2}
-.rol{font-family:Inter,sans-serif;font-style:italic;font-weight:500;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#24345C99;margin-top:.4rem}
-.linea{border:0;border-top:1px solid #24345C;margin:1rem 0}
-.lateral section{margin-top:2vh}
-.lateral h3{margin-bottom:.4rem;opacity:.65}
-.boton,.correo{display:block;margin-bottom:.4rem;padding:.7rem;border-radius:6px;background:#EDE6DA;color:#24345C;text-decoration:none;overflow-wrap:anywhere}
-.boton{background:#24345C;color:#FCFAF6;font-weight:500}
-a:hover{opacity:.7}
-a:focus-visible,button:focus-visible{outline:2px solid #24345C;outline-offset:4px}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Contenido */
-main{margin-left:300px;padding:1.5rem 2rem 4rem}
-.portada{display:block;width:100%;height:280px;object-fit:cover;border-radius:12px;background:#EDE6DA}
-.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0}
-.filtros button{font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:.4rem .9rem;cursor:pointer}
-.filtros button[aria-pressed=true]{background:#24345C;color:#FCFAF6}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* Obras */
-.obras{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
-.obras video{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:contain;border-radius:4px;background:#EDE6DA}
-.ampliar{display:block;width:100%;aspect-ratio:1;border:0;border-radius:4px;background:#EDE6DA;cursor:zoom-in}
-.ampliar img{width:100%;height:100%;object-fit:cover}
-[hidden]{display:none!important}
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      line-height: 1.5;
+    }
 
-/* Imagen ampliada */
-dialog{margin:auto;border:0;background:transparent;max-width:95vw}
-dialog::backdrop{background:#141c33f2}
-dialog img{display:block;max-width:90vw;max-height:90vh;cursor:zoom-out}
+    /* Cabecera móvil (oculta en escritorio) */
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid #eef1f5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-/* Móvil */
-@media(max-width:780px){
-  .lateral{position:static;width:auto;border:0}
-  main{margin:0;padding:1rem}
-  .portada{height:170px}
-  .obras{grid-template-columns:1fr 1fr}
-}
-</style>
-</head>
-<body>
+    .menu-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
 
-<aside class="lateral">
-  <!-- Tu foto: assets/perfil.jpg -->
-  <img class="foto" src="assets/perfil.jpg" alt="Foto de perfil">
-  <!-- Tu nombre -->
-  <h2>NOELIA OLEA ARJONA</h2>
-  <p class="rol">Artista 2D/3D</p>
-  <hr class="linea">
-  <!-- Tu formación -->
-  <p>Técnico Superior en Animaciones 3D, Juegos y Entornos Interactivos</p>
-  <hr class="linea">
-  <section>
-    <h3>Contacto</h3>
-    <!-- Tu currículum: assets/curriculum.pdf -->
-    <a class="boton" href="assets/curriculum.pdf" target="_blank">Currículum</a>
-    <!-- Tu correo, en los dos sitios -->
-    <a class="correo" href="noeliaolearj@gmail.com">noeliaolearj@gmail.com</a>
-  </section>
-</aside>
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-main);
+    }
 
-<main>
-  <!-- Imagen grande: assets/portada.jpg -->
-  <img class="portada" src="assets/portada.jpg" alt="Obra destacada">
-  <nav class="filtros" aria-label="Categorías">
-    <button aria-pressed="true" data-f="todo">Todo</button>
-    <button aria-pressed="false" data-f="ilustracion">Ilustración</button>
-    <button aria-pressed="false" data-f="modelado">Modelado 3D</button>
-    <button aria-pressed="false" data-f="animacion">Animación</button>
-  </nav>
-  <div class="obras">
-    <!-- Tus obras: cambia los archivos en la carpeta assets -->
-    <video data-c="animacion" controls muted playsinline preload="metadata" poster="assets/miniatura-navidad.jpg" src="assets/navidad.mp4"></video>
-    <button class="ampliar" data-c="modelado"><img src="assets/robot.jpg" alt="Robot gris con luces azules"></button>
-    <button class="ampliar" data-c="ilustracion"><img src="assets/dibujo-lapiz.jpg" alt="Ilustración a lápiz"></button>
-    <button class="ampliar" data-c="modelado"><img src="assets/obra-extra.jpg" alt="Tercera obra"></button>
-  </div>
-</main>
+    /* Estructura principal */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
 
-<dialog id="visor"><img alt=""></dialog>
+    /* Barra lateral */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      padding: 48px 32px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+    }
 
-<script>
-const visor = document.getElementById('visor');
-const grande = visor.querySelector('img');
+    .brand {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      display: block;
+    }
 
-document.querySelectorAll('.ampliar').forEach(b => b.onclick = () => {
-  const i = b.querySelector('img');
-  grande.src = i.src;
-  grande.alt = i.alt;
-  visor.showModal();
-});
-visor.onclick = () => visor.close();
+    .desktop-brand {
+      margin-bottom: 44px;
+    }
 
-document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('[data-c]').forEach(o => o.hidden = b.dataset.f !== 'todo' && o.dataset.c !== b.dataset.f);
-});
-</script>
-</body>
-</html>
+    .nav-group {
+      margin-bottom: 36px;
+    }
+
+    .nav-group h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .nav-group ul {
+      list-style: none;
+    }
+
+    .nav-group li {
+      margin-bottom: 8px;
+    }
+
+    .nav-group a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-group a:hover {
+      color: var(--text-main);
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .socials a {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-icon);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .socials a:hover {
+      background: #dde3ec;
+    }
+
+    /* Área de contenido */
+    .content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+    }
+
+    /* Hero / Presentación */
+    .hero {
+      background: var(--bg-hero);
+      padding: 110px 48px 80px;
+      text-align: center;
+    }
+
+    .intro {
+      font-family: 'Lora', serif;
+      font-size: 1.55rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    .scroll-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .scroll-hint:hover {
+      color: var(--text-main);
+    }
+
+    /* Cuadrícula de proyectos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 12px 0 0;
+      background: #ffffff;
+    }
+
+    .card {
