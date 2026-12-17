@@ -489,7 +489,7 @@
       }
     }
 
-    /* Versión móvil: barra lateral visible arriba y compacta */
+    /* Versión móvil: cabecera centrada y más compacta */
     @media (max-width: 820px) {
       .mobile-header {
         display: none;
@@ -497,7 +497,7 @@
 
       .desktop-brand {
         display: block;
-        margin-bottom: 16px;
+        margin-bottom: 10px;
       }
 
       .layout {
@@ -508,9 +508,10 @@
         position: static;
         transform: none;
         width: 100%;
-        padding: 24px 20px 20px;
+        padding: 20px 16px 16px;
         box-shadow: none;
         border-bottom: 1px solid #eef1f5;
+        text-align: center;
       }
 
       .brand {
@@ -519,29 +520,34 @@
 
       .brand-subtitle {
         font-size: 0.85rem;
+        margin-top: 2px;
       }
 
       .nav-group {
-        margin-bottom: 16px;
+        margin-bottom: 12px;
       }
 
       .nav-group h3 {
-        font-size: 0.8rem;
-        margin-bottom: 6px;
+        display: none;
       }
 
       .role-title,
       .role-location {
-        font-size: 0.82rem;
-        line-height: 1.4;
+        font-size: 0.8rem;
+        line-height: 1.35;
       }
 
       .role-location {
         margin-top: 2px;
       }
 
+      .contact-section {
+        margin-bottom: 0;
+      }
+
       .contact-links {
         flex-direction: row;
+        justify-content: center;
         flex-wrap: wrap;
         gap: 8px;
       }
@@ -551,7 +557,7 @@
       }
 
       .hero {
-        height: 220px;
+        height: 200px;
       }
 
       .grid {
@@ -584,7 +590,7 @@
   </header>
 
   <div class="layout">
-    <!-- Barra lateral fija (arriba en móvil) -->
+    <!-- Barra lateral fija (arriba y centrada en móvil) -->
     <aside class="sidebar" id="sidebar">
       <div class="desktop-brand">
         <a href="#" class="brand">NOELIA OLEA ARJONA</a>
