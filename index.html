@@ -245,7 +245,7 @@
       transform: scale(1.03);
     }
 
-    /* Etiqueta discreta (2 vistas / Vídeo) - oculta hasta hacer hover */
+    /* Etiqueta discreta (2 vistas / Vídeo) - oculta hasta hacer hover en PC */
     .card-badge {
       position: absolute;
       top: 10px;
@@ -388,6 +388,30 @@
       border-radius: 2px;
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
       background: #000000;
+    }
+
+    /* Galería apilada vertical (solo para móvil) */
+    .lightbox-stack {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .lightbox-stack-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lightbox-stack-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
     }
 
     /* Pestañas (Render final / Assets) */
@@ -576,6 +600,74 @@
         padding: 0; /* El espacio arriba ahora lo da el título */
       }
 
+      /* Etiquetas "2 vistas" / "Vídeo" siempre visibles en móvil */
+      .card-badge {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Desactiva el degradado negro y las letras al tocar en móvil */
+      .card-overlay {
+        display: none;
+      }
+
+      /* Evita el mini zoom y el destello táctil al pulsar en móvil */
+      .card:hover img,
+      .card:hover video {
+        transform: none;
+      }
+
+      .card:hover .play-indicator {
+        transform: translate(-50%, -50%);
+        background: rgba(15, 23, 32, 0.5);
+      }
+
+      .card {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Lightbox a ancho completo en móvil y scroll vertical para varias vistas */
+      .lightbox {
+        padding: 12px 0;
+        overflow-y: auto;
+        align-items: flex-start;
+      }
+
+      .lightbox-content {
+        width: 100%;
+        max-width: 100vw;
+        max-height: none;
+        margin: auto 0;
+        padding: 48px 0 24px;
+      }
+
+      .lightbox-content img,
+      .lightbox-content video {
+        width: 100%;
+        max-width: 100vw;
+        max-height: none;
+        border-radius: 0;
+      }
+
+      .lightbox-tabs.visible,
+      .lightbox-arrow.visible {
+        display: none;
+      }
+
+      .lightbox-stack.visible {
+        display: flex;
+      }
+
+      .lightbox-caption {
+        padding: 0 16px;
+      }
+
+      .lightbox-close {
+        position: fixed;
+        top: 12px;
+        right: 16px;
+      }
+
       .lightbox-arrow {
         width: 36px;
         height: 36px;
@@ -728,6 +820,8 @@
         <video id="lightbox-video" controls playsinline style="display: none;"></video>
       </div>
 
+      <div class="lightbox-stack" id="lightbox-stack"></div>
+
       <div class="lightbox-caption">
         <h4 class="lightbox-title" id="lightbox-title"></h4>
         <p class="lightbox-category" id="lightbox-category"></p>
@@ -743,6 +837,7 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxVideo = document.getElementById('lightbox-video');
+    const lightboxStack = document.getElementById('lightbox-stack');
     const lightboxTabs = document.getElementById('lightbox-tabs');
     const lightboxPrev = document.getElementById('lightbox-prev');
     const lightboxNext = document.getElementById('lightbox-next');
@@ -760,6 +855,7 @@
       const videoSrc = card.getAttribute('data-video');
       const imagesAttr = card.getAttribute('data-images');
       const labelsAttr = card.getAttribute('data-labels');
+      const isMobile = window.innerWidth <= 820;
 
       lightboxTitle.textContent = title ? title.textContent : '';
       lightboxCategory.textContent = category ? category.textContent : '';
@@ -769,6 +865,8 @@
       lightboxVideo.removeAttribute('src');
       lightboxVideo.style.display = 'none';
       lightboxImg.style.display = 'none';
+      lightboxStack.innerHTML = '';
+      lightboxStack.classList.remove('visible');
       lightboxTabs.innerHTML = '';
       lightboxTabs.classList.remove('visible');
       lightboxPrev.classList.remove('visible');
@@ -787,14 +885,21 @@
           : currentImages.map((_, i) => `Vista ${i + 1}`);
         currentIndex = 0;
 
-        renderTabs();
-        showSlide(0);
-        lightboxImg.style.display = 'block';
+        if (isMobile && currentImages.length > 1) {
+          // En móvil: mostrar una imagen debajo de la otra
+          renderStack();
+          lightboxStack.classList.add('visible');
+        } else {
+          // En ordenador (o si solo hay 1 imagen): pestañas y flechas
+          renderTabs();
+          showSlide(0);
+          lightboxImg.style.display = 'block';
 
-        if (currentImages.length > 1) {
-          lightboxTabs.classList.add('visible');
-          lightboxPrev.classList.add('visible');
-          lightboxNext.classList.add('visible');
+          if (currentImages.length > 1) {
+            lightboxTabs.classList.add('visible');
+            lightboxPrev.classList.add('visible');
+            lightboxNext.classList.add('visible');
+          }
         }
       } else {
         // Modo imagen única
@@ -807,7 +912,30 @@
       }
 
       lightbox.classList.add('open');
+      lightbox.scrollTop = 0;
       document.body.style.overflow = 'hidden';
+    }
+
+    function renderStack() {
+      lightboxStack.innerHTML = '';
+      currentImages.forEach((src, index) => {
+        const item = document.createElement('div');
+        item.className = 'lightbox-stack-item';
+
+        if (currentLabels[index]) {
+          const label = document.createElement('span');
+          label.className = 'lightbox-stack-label';
+          label.textContent = currentLabels[index];
+          item.appendChild(label);
+        }
+
+        const image = document.createElement('img');
+        image.src = src;
+        image.alt = currentLabels[index] || `Vista ${index + 1}`;
+        item.appendChild(image);
+
+        lightboxStack.appendChild(item);
+      });
     }
 
     function renderTabs() {
