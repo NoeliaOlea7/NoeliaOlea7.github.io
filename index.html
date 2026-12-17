@@ -202,6 +202,17 @@
       background: rgba(245, 247, 250, 1);
     }
 
+    /* Título "Proyectos" (oculto en escritorio, visible en móvil) */
+    .projects-heading {
+      display: none;
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-main);
+      text-align: center;
+      margin: 28px 0 14px;
+    }
+
     /* Cuadrícula de proyectos (3 columnas x 2 filas) */
     .grid {
       display: grid;
@@ -554,10 +565,14 @@
         display: none;
       }
 
+      .projects-heading {
+        display: block;
+      }
+
       .grid {
         grid-template-columns: 1fr;
         gap: 10px;
-        padding: 24px 0 0; /* Separa la cabecera del primer proyecto en móvil */
+        padding: 0; /* El espacio arriba ahora lo da el título */
       }
 
       .lightbox-arrow {
@@ -617,6 +632,8 @@
         />
         <a href="#work-grid" class="scroll-hint">Desliza para ver mi trabajo</a>
       </section>
+
+      <h2 class="projects-heading">Proyectos</h2>
 
       <section class="grid" id="work-grid">
         <!-- FILA 1: Renders y Digital -->
