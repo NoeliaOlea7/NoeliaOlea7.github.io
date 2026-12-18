@@ -331,17 +331,17 @@
 
     .card-title {
       font-family: 'Lora', serif;
-      font-size: 1.2rem;
+      font-size: 1.02rem;
       font-weight: 500;
-      line-height: 1.25;
-      margin-bottom: 4px;
+      line-height: 1.2;
+      margin-bottom: 2px;
     }
 
     .card-category {
       font-family: 'Lato', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       font-weight: 400;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     /* Visor en pantalla completa (Lightbox) */
@@ -969,6 +969,25 @@
         showSlide(currentIndex + direction);
       }
     }
+
+    function closeLightbox(event) {
+      if (!event || event.target === lightbox) {
+        lightbox.classList.remove('open');
+        lightboxVideo.pause();
+        lightboxVideo.currentTime = 0;
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight' && currentImages.length > 1) changeSlide(1);
+      if (e.key === 'ArrowLeft' && currentImages.length > 1) changeSlide(-1);
+    });
+  </script>
+</body>
+</html>
 
     function closeLightbox(event) {
       if (!event || event.target === lightbox) {
