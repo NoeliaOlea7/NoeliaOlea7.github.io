@@ -219,7 +219,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      padding: 12px 0 0; /* Separación uniforme en ordenador */
+      padding: 12px 0 0;
       background: #ffffff;
     }
 
@@ -543,7 +543,7 @@
 
       .sidebar {
         position: sticky;
-        top: 79px; /* Justo debajo de la cabecera móvil */
+        top: 79px;
         left: 0;
         right: 0;
         bottom: auto;
@@ -599,7 +599,7 @@
       .grid {
         grid-template-columns: 1fr;
         gap: 10px;
-        padding: 0; /* El espacio arriba ahora lo da el título */
+        padding: 0;
       }
 
       /* Etiquetas "2 vistas" / "Vídeo" siempre visibles en móvil */
@@ -719,7 +719,6 @@
     <!-- Contenido principal -->
     <main class="content">
       <section class="hero">
-        <!-- Cuando tengas tu dibujo principal, cambia el src por "img/cabecera.jpg" -->
         <img
           src="https://placehold.co/1600x700/f5f7fa/7a8694?text=Noelia+Olea+Arjona+%C2%B7+Ilustraci%C3%B3n+principal"
           alt="Noelia Olea Arjona - Artista 2D/3D"
@@ -731,8 +730,7 @@
       <h2 class="projects-heading">Proyectos</h2>
 
       <section class="grid" id="work-grid">
-        <!-- FILA 1: Renders y Digital -->
-        <!-- 1. Proyecto 1 (Render final azul y gris) -->
+        <!-- 1. Proyecto 1 -->
         <article class="card" onclick="openLightbox(this)">
           <img src="img/robot.png" alt="Proyecto 1" />
           <div class="card-overlay">
@@ -741,7 +739,7 @@
           </div>
         </article>
 
-        <!-- 2. Proyecto 2 (Render final + Assets, tono cálido) -->
+        <!-- 2. Proyecto 2 -->
         <article
           class="card"
           onclick="openLightbox(this)"
@@ -756,7 +754,7 @@
           </div>
         </article>
 
-        <!-- 3. Proyecto 5 (Ilustración 2D Digital) -->
+        <!-- 3. Ilustración Digital -->
         <article class="card" onclick="openLightbox(this)">
           <img src="https://placehold.co/800x600/e3dcf2/1e2d3b?text=Ilustraci%C3%B3n+Digital" alt="Ilustración digital" />
           <div class="card-overlay">
@@ -765,8 +763,7 @@
           </div>
         </article>
 
-        <!-- FILA 2: Vídeos y Tradicional -->
-        <!-- 4. Proyecto 3 (Vídeo MP4 usando el segundo 30.8 como portada) -->
+        <!-- 4. Proyecto 3 (Vídeo) -->
         <article
           class="card"
           onclick="openLightbox(this)"
@@ -781,7 +778,7 @@
           </div>
         </article>
 
-        <!-- 5. Proyecto 4 (Vídeo MP4 usando el segundo 24 como portada) -->
+        <!-- 5. Proyecto 4 (Vídeo) -->
         <article
           class="card"
           onclick="openLightbox(this)"
@@ -796,7 +793,7 @@
           </div>
         </article>
 
-        <!-- 6. Proyecto 6 (Ilustración 2D a lápiz / tradicional) -->
+        <!-- 6. Ilustración a Lápiz -->
         <article class="card" onclick="openLightbox(this)">
           <img src="https://placehold.co/800x600/eae6e1/1e2d3b?text=Ilustraci%C3%B3n+a+L%C3%A1piz" alt="Ilustración a lápiz" />
           <div class="card-overlay">
@@ -862,7 +859,6 @@
       lightboxTitle.textContent = title ? title.textContent : '';
       lightboxCategory.textContent = category ? category.textContent : '';
 
-      // Reset previo
       lightboxVideo.pause();
       lightboxVideo.removeAttribute('src');
       lightboxVideo.style.display = 'none';
@@ -875,12 +871,10 @@
       lightboxNext.classList.remove('visible');
 
       if (videoSrc) {
-        // Modo vídeo MP4
         lightboxVideo.src = videoSrc;
         lightboxVideo.poster = img ? img.src : '';
         lightboxVideo.style.display = 'block';
       } else if (imagesAttr) {
-        // Modo galería (ej: Render final + Assets)
         currentImages = imagesAttr.split(',').map((s) => s.trim());
         currentLabels = labelsAttr
           ? labelsAttr.split(',').map((s) => s.trim())
@@ -888,11 +882,9 @@
         currentIndex = 0;
 
         if (isMobile && currentImages.length > 1) {
-          // En móvil: mostrar una imagen debajo de la otra
           renderStack();
           lightboxStack.classList.add('visible');
         } else {
-          // En ordenador (o si solo hay 1 imagen): pestañas y flechas
           renderTabs();
           showSlide(0);
           lightboxImg.style.display = 'block';
@@ -904,7 +896,6 @@
           }
         }
       } else {
-        // Modo imagen única
         currentImages = [img.src];
         currentLabels = [];
         currentIndex = 0;
@@ -969,25 +960,6 @@
         showSlide(currentIndex + direction);
       }
     }
-
-    function closeLightbox(event) {
-      if (!event || event.target === lightbox) {
-        lightbox.classList.remove('open');
-        lightboxVideo.pause();
-        lightboxVideo.currentTime = 0;
-        document.body.style.overflow = '';
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight' && currentImages.length > 1) changeSlide(1);
-      if (e.key === 'ArrowLeft' && currentImages.length > 1) changeSlide(-1);
-    });
-  </script>
-</body>
-</html>
 
     function closeLightbox(event) {
       if (!event || event.target === lightbox) {
